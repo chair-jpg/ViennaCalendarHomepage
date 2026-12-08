@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Vienna Art Calendar — Hot or Not (Experiment)</title>
+  <title>Vienna Art Calendar — Hot or Not</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <a href="../" class="header-star" title="Back to Classic Calendar" aria-label="Back to Classic Calendar">
-    <img src="./star.png" alt="Rotating Star">
+  <a href="../" class="header-star" title="Classic Calendar" aria-label="Back to Classic Calendar">
+    <img src="./star.png" alt="Star">
   </a>
 
   <div class="countdown" id="countdown" aria-label="Countdown to next week's calendar">00:00:00</div>
@@ -19,32 +19,47 @@
       <div class="cal-kicker" id="cal-title">CALENDAR</div>
       <div class="cal-range" id="cal-range">Loading…</div>
 
-      <nav class="toolbar" aria-label="Calendar controls">
-        <div class="seg-group" role="tablist" aria-label="View mode">
-          <button type="button" class="seg-btn is-active" data-view="schedule" role="tab" aria-selected="true">Schedule</button>
-          <button type="button" class="seg-btn" data-view="leaderboard" role="tab" aria-selected="false">Leaderboard ★</button>
-        </div>
-
-        <div class="seg-group" aria-label="Data source">
-          <button type="button" class="seg-btn is-active" data-source="draft">Draft</button>
-          <button type="button" class="seg-btn" data-source="live">Live</button>
-        </div>
+      <nav class="text-nav" aria-label="Calendar navigation">
+        <a href="#calendar" class="nav-link is-active" data-view="schedule">calendar</a>
+        <span class="nav-sep">/</span>
+        <a href="#top10" class="nav-link" data-view="leaderboard">top 10</a>
+        <span class="nav-dot">·</span>
+        <a href="#draft" class="nav-link is-active" data-source="draft">draft</a>
+        <span class="nav-sep">/</span>
+        <a href="#live" class="nav-link" data-source="live">live</a>
       </nav>
+      <div class="version-line" id="version-line"></div>
     </header>
 
-    <section id="view-schedule" class="view-panel" aria-live="polite"></section>
+    <section id="view-schedule" aria-live="polite"></section>
 
-    <section id="view-leaderboard" class="view-panel is-hidden" aria-live="polite">
-      <table class="lb-table">
+    <section id="view-leaderboard" class="is-hidden" aria-live="polite">
+      <div class="cat-nav" id="cat-nav" aria-label="Top 10 category">
+        <span class="cat-prefix">top 10 by:</span>
+        <a href="#overall" class="nav-link is-active" data-cat="overall">overall</a>
+        <span class="nav-sep">/</span>
+        <a href="#satisfaction" class="nav-link" data-cat="satisfaction">satisfaction</a>
+        <span class="nav-sep">/</span>
+        <a href="#relevance" class="nav-link" data-cat="relevance">relevance</a>
+        <span class="nav-sep">/</span>
+        <a href="#instagramable" class="nav-link" data-cat="instagramable">instagramable</a>
+        <span class="nav-sep">/</span>
+        <a href="#sellable" class="nav-link" data-cat="sellable">sellable</a>
+        <span class="nav-sep">/</span>
+        <a href="#cool" class="nav-link" data-cat="cool">cool</a>
+      </div>
+
+      <table class="oldschool-table">
         <thead>
           <tr>
-            <th class="col-title" data-sort="title">Show</th>
-            <th class="score-main" data-sort="overall">Overall ★</th>
-            <th class="score" data-sort="satisfaction">Satis.</th>
-            <th class="score" data-sort="relevance">Relev.</th>
-            <th class="score" data-sort="instagramable">Insta.</th>
-            <th class="score" data-sort="sellable">Sell.</th>
-            <th class="score" data-sort="cool">Cool</th>
+            <th class="col-rank">#</th>
+            <th class="col-show">Exhibition</th>
+            <th class="col-num" data-cat-head="overall">Overall</th>
+            <th class="col-num" data-cat-head="satisfaction">Satis.</th>
+            <th class="col-num" data-cat-head="relevance">Relev.</th>
+            <th class="col-num" data-cat-head="instagramable">Insta.</th>
+            <th class="col-num" data-cat-head="sellable">Sell.</th>
+            <th class="col-num" data-cat-head="cool">Cool</th>
           </tr>
         </thead>
         <tbody id="leaderboard-body"></tbody>
@@ -52,11 +67,11 @@
     </section>
 
     <footer class="cal-footer">
-      <span>Experimental HotOrNot rating prototype · ratings saved locally in your browser</span>
-      <span class="footer-sep">·</span>
-      <button type="button" class="link-btn" id="reset-votes">Reset local votes</button>
-      <span class="footer-sep">·</span>
-      <a href="../" class="footer-link">Classic view</a>
+      <span>prototype (local votes)</span>
+      <span>·</span>
+      <a href="#reset" id="reset-votes">reset votes</a>
+      <span>·</span>
+      <a href="../">classic view</a>
     </footer>
   </main>
 

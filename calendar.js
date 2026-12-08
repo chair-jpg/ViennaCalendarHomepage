@@ -7,6 +7,7 @@
   const headerEl = document.getElementById("calendar-header");
   const daysEl = document.getElementById("calendar-days");
   const countdownEl = document.getElementById("countdown");
+  const draftBadgeEl = document.getElementById("draft-badge");
 
   let countdownTimerId = null;
 
@@ -97,6 +98,22 @@
       rangeDiv.className = "calendar-range";
       rangeDiv.textContent = rangeText;
       headerEl.appendChild(rangeDiv);
+    }
+
+    if (mode === "draft" && draftBadgeEl) {
+      const parts = ["draft"];
+      if (data.draft_version != null) {
+        parts.push(`#${data.draft_version}`);
+      }
+      if (data.generated_at) {
+        const d = new Date(data.generated_at);
+        if (!Number.isNaN(d.getTime())) {
+          const stamp = `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}. ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+          parts.push(`· ${stamp}`);
+          draftBadgeEl.title = `Generated ${data.generated_at}`;
+        }
+      }
+      draftBadgeEl.textContent = parts.join(" ");
     }
 
     startCountdown(data.countdown_target_iso);

@@ -1,6 +1,7 @@
 (() => {
   const STORAGE_KEY = "vienna_calendar_hotornot_votes_v1";
   const PALETTE_SIZE = 8;
+  const TOP_LIMIT = 10;
   const CRITERIA = [
     { key: "satisfaction", label: "Satisfaction" },
     { key: "relevance", label: "Relevance" },
@@ -11,6 +12,7 @@
 
   const titleEl = document.getElementById("cal-title");
   const rangeEl = document.getElementById("cal-range");
+  const versionLineEl = document.getElementById("version-line");
   const countdownEl = document.getElementById("countdown");
   const scheduleEl = document.getElementById("view-schedule");
   const leaderboardSection = document.getElementById("view-leaderboard");
@@ -19,7 +21,7 @@
   let calendarData = null;
   let currentView = "schedule";
   let currentSource = new URLSearchParams(location.search).get("source") === "live" ? "live" : "draft";
-  let currentSort = { column: "overall", desc: true };
+  let activeCategory = "overall";
   let openDrawerId = null;
   let draftCriteria = {};
   let countdownTimer = null;
@@ -51,10 +53,7 @@
     if (!Array.isArray(votes[id])) {
       votes[id] = [];
     }
-    votes[id].push({
-      ...scores,
-      at: Date.now(),
-    });
+    votes[id].push({ ...scores, at: Date.now() });
     saveVotes(votes);
   }
 
@@ -88,7 +87,7 @@
 
     const averages = {};
     for (const c of CRITERIA) {
-      averages[c.key] = counts[c.key] > 0 ? (sums[c.key] / counts[c.key]).toFixed(1) : "-";
+      averages[c.key] = counts[c.key] > 0 ? +(sums[c.key] / counts[c.key]).toFixed(1) : 0;
     }
 
     return {
@@ -140,16 +139,28 @@
     return true;
   }
 
-  function renderDisplayStarsHtml(rating) {
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function escapeAttr(str) {
+    return escapeHtml(str).replace(/'/g, "&#39;");
+  }
+
+  function renderCompactStarsHtml(rating) {
     const val = parseFloat(rating) || 0;
     let html = "";
     for (let i = 1; i <= 5; i++) {
       if (val >= i) {
-        html += '<span style="color:#FFD700;-webkit-text-stroke:0.6px #d4af00;">★</span>';
+        html += '<span style="color:#FFD700;-webkit-text-stroke:0.5px #c8a400;">★</span>';
       } else if (val >= i - 0.5) {
-        html += '<span style="position:relative;display:inline-block;color:transparent;-webkit-text-stroke:0.8px #333;">★<span style="position:absolute;left:0;top:0;overflow:hidden;width:50%;color:#FFD700;-webkit-text-stroke:0.6px #d4af00;">★</span></span>';
+        html += '<span style="position:relative;display:inline-block;color:transparent;-webkit-text-stroke:0.7px #555;">★<span style="position:absolute;left:0;top:0;overflow:hidden;width:50%;color:#FFD700;-webkit-text-stroke:0.5px #c8a400;">★</span></span>';
       } else {
-        html += '<span style="color:transparent;-webkit-text-stroke:0.8px #333;">★</span>';
+        html += '<span style="color:transparent;-webkit-text-stroke:0.7px #777;">★</span>';
       }
     }
     return html;
@@ -161,12 +172,11 @@
     wrap.setAttribute("role", "group");
     wrap.setAttribute("aria-label", "Rate 1 to 5 stars");
 
-    // row-reverse in CSS so star 5 is first in DOM (rightmost visually)
     for (let value = 5; value >= 1; value--) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "star-btn";
-      btn.title = `Rate ${value} / 5`;
+      btn.title = `Rate ${value}/5`;
       btn.setAttribute("aria-label", `Rate ${value} out of 5`);
       if (avg >= value) {
         btn.classList.add("is-filled");
@@ -198,8 +208,8 @@
     }
     const state = draftCriteria[id];
 
-    const grid = document.createElement("div");
-    grid.className = "criteria-grid";
+    const list = document.createElement("div");
+    list.className = "criteria-list";
 
     for (const c of CRITERIA) {
       const row = document.createElement("div");
@@ -229,32 +239,21 @@
       }
 
       row.appendChild(stars);
-      grid.appendChild(row);
+      list.appendChild(row);
     }
 
-    drawer.appendChild(grid);
+    drawer.appendChild(list);
 
     const actions = document.createElement("div");
     actions.className = "criteria-actions";
 
-    const hint = document.createElement("span");
-    hint.className = "criteria-hint";
-    const chosen = CRITERIA.map((c) => state[c.key]).filter((n) => n > 0);
-    hint.textContent = chosen.length
-      ? `Selected avg: ${(chosen.reduce((a, b) => a + b, 0) / chosen.length).toFixed(1)}/5`
-      : "Pick stars for any criteria above";
-    actions.appendChild(hint);
-
     const submit = document.createElement("button");
     submit.type = "button";
-    submit.className = "btn-submit";
-    submit.textContent = "Submit HotOrNot Rating";
+    submit.className = "oldschool-btn";
+    submit.textContent = "submit";
     submit.addEventListener("click", () => {
       const filled = CRITERIA.map((c) => state[c.key]).filter((n) => n > 0);
-      if (filled.length === 0) {
-        hint.textContent = "Select at least one star first.";
-        return;
-      }
+      if (filled.length === 0) return;
       const avg = filled.reduce((a, b) => a + b, 0) / filled.length;
       addVote(id, { ...state, overall: avg });
       delete draftCriteria[id];
@@ -263,6 +262,13 @@
     });
     actions.appendChild(submit);
 
+    const chosen = CRITERIA.map((c) => state[c.key]).filter((n) => n > 0);
+    const hint = document.createElement("span");
+    hint.textContent = chosen.length
+      ? `avg ${(chosen.reduce((a, b) => a + b, 0) / chosen.length).toFixed(1)}/5`
+      : "select stars above";
+    actions.appendChild(hint);
+
     drawer.appendChild(actions);
     return drawer;
   }
@@ -270,7 +276,7 @@
   function renderSchedule(events) {
     scheduleEl.innerHTML = "";
     if (!events.length) {
-      scheduleEl.innerHTML = '<p class="empty-state">No openings found in this calendar feed.</p>';
+      scheduleEl.innerHTML = '<p class="empty-state">No openings found.</p>';
       return;
     }
 
@@ -351,23 +357,23 @@
         const caption = document.createElement("div");
         caption.className = "rating-caption";
 
+        const scoreText = stats.count > 0
+          ? `<strong>${stats.overall.toFixed(1)}</strong> (${stats.count})`
+          : "unrated";
         const scoreSpan = document.createElement("span");
-        if (stats.count > 0) {
-          scoreSpan.innerHTML = `<strong>${stats.overall.toFixed(1)}</strong>/5 · ${stats.count} vote${stats.count === 1 ? "" : "s"}`;
-        } else {
-          scoreSpan.textContent = "unrated";
-        }
+        scoreSpan.innerHTML = scoreText;
         caption.appendChild(scoreSpan);
 
-        const detailBtn = document.createElement("button");
-        detailBtn.type = "button";
-        detailBtn.className = "detail-toggle";
-        detailBtn.textContent = openDrawerId === id ? "close ×" : "5 criteria";
-        detailBtn.addEventListener("click", () => {
+        const detailLink = document.createElement("a");
+        detailLink.href = "#rate";
+        detailLink.className = "detail-toggle";
+        detailLink.textContent = openDrawerId === id ? "close" : "details";
+        detailLink.addEventListener("click", (e) => {
+          e.preventDefault();
           openDrawerId = openDrawerId === id ? null : id;
           renderAll();
         });
-        caption.appendChild(detailBtn);
+        caption.appendChild(detailLink);
 
         ratingBox.appendChild(caption);
         main.appendChild(ratingBox);
@@ -384,10 +390,16 @@
     }
   }
 
+  function scoreForCategory(stats, cat) {
+    if (stats.count === 0) return -1;
+    if (cat === "overall") return stats.overall;
+    return stats.averages ? (stats.averages[cat] || 0) : 0;
+  }
+
   function renderLeaderboard(events) {
     leaderboardBody.innerHTML = "";
     if (!events.length) {
-      leaderboardBody.innerHTML = '<tr><td colspan="7" class="empty-state">No shows available.</td></tr>';
+      leaderboardBody.innerHTML = '<tr><td colspan="8" class="empty-state">No exhibitions available.</td></tr>';
       return;
     }
 
@@ -402,33 +414,23 @@
     });
 
     enriched.sort((a, b) => {
-      if (a.stats.count === 0 && b.stats.count > 0) return 1;
-      if (b.stats.count === 0 && a.stats.count > 0) return -1;
-      const col = currentSort.column;
-      let va, vb;
-      if (col === "title") {
-        va = (a.ev.title || "").toLowerCase();
-        vb = (b.ev.title || "").toLowerCase();
-      } else if (col === "overall") {
-        va = a.stats.overall;
-        vb = b.stats.overall;
-      } else {
-        va = parseFloat(a.stats.averages ? a.stats.averages[col] : 0) || 0;
-        vb = parseFloat(b.stats.averages ? b.stats.averages[col] : 0) || 0;
-      }
-      if (va < vb) return currentSort.desc ? 1 : -1;
-      if (va > vb) return currentSort.desc ? -1 : 1;
-      return 0;
+      const sa = scoreForCategory(a.stats, activeCategory);
+      const sb = scoreForCategory(b.stats, activeCategory);
+      if (sb !== sa) return sb - sa;
+      if (b.stats.count !== a.stats.count) return b.stats.count - a.stats.count;
+      return (a.ev.title || "").localeCompare(b.ev.title || "");
     });
 
-    document.querySelectorAll(".lb-table th[data-sort]").forEach((th) => {
-      th.classList.remove("sort-asc", "sort-desc");
-      if (th.dataset.sort === currentSort.column) {
-        th.classList.add(currentSort.desc ? "sort-desc" : "sort-asc");
-      }
+    const top10 = enriched.slice(0, TOP_LIMIT);
+
+    document.querySelectorAll("[data-cat]").forEach((a) => {
+      a.classList.toggle("is-active", a.dataset.cat === activeCategory);
+    });
+    document.querySelectorAll("[data-cat-head]").forEach((th) => {
+      th.classList.toggle("is-active-col", th.dataset.catHead === activeCategory);
     });
 
-    for (const item of enriched) {
+    top10.forEach((item, idx) => {
       const { ev, stats, colorVar } = item;
       const tr = document.createElement("tr");
       const url = (ev.url || "").trim();
@@ -436,37 +438,29 @@
         ? `<a class="show-title-link" style="color:${colorVar}" href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ev.title || "Untitled")}</a>`
         : `<span style="color:${colorVar}">${escapeHtml(ev.title || "Untitled")}</span>`;
 
-      const avg = stats.averages;
+      const fmt = (val) => (stats.count > 0 && val > 0 ? val.toFixed(1) : "—");
+      const avg = stats.averages || {};
+      const colCls = (c) => (activeCategory === c ? "col-num is-active-col" : "col-num");
+
       tr.innerHTML = `
-        <td class="col-title">
-          <div class="show-title-line">${titleHtml}</div>
-          <div class="lb-meta">${escapeHtml(ev.venue || "")}${ev.day_label ? ` · ${escapeHtml(ev.day_label)}` : ""}</div>
-          <span class="vote-count">${stats.count} vote${stats.count === 1 ? "" : "s"}</span>
+        <td class="col-rank">${idx + 1}</td>
+        <td>
+          <div class="tbl-title">${titleHtml}</div>
+          <div class="tbl-sub">${escapeHtml(ev.venue || "")}${ev.day_label ? ` · ${escapeHtml(ev.day_label)}` : ""}</div>
+          <div class="tbl-votes">${stats.count} vote${stats.count === 1 ? "" : "s"}</div>
         </td>
-        <td class="score-main">
-          <span class="lb-stars">${renderDisplayStarsHtml(stats.overall)}</span>
-          <span class="lb-sub">${stats.count > 0 ? `${stats.overall.toFixed(1)}/5` : "—"}</span>
+        <td class="${colCls("overall")}">
+          <span class="tbl-stars">${renderCompactStarsHtml(stats.overall)}</span>
+          ${fmt(stats.overall)}
         </td>
-        <td class="score">${avg ? avg.satisfaction : "-"}</td>
-        <td class="score">${avg ? avg.relevance : "-"}</td>
-        <td class="score">${avg ? avg.instagramable : "-"}</td>
-        <td class="score">${avg ? avg.sellable : "-"}</td>
-        <td class="score">${avg ? avg.cool : "-"}</td>
+        <td class="${colCls("satisfaction")}">${fmt(avg.satisfaction)}</td>
+        <td class="${colCls("relevance")}">${fmt(avg.relevance)}</td>
+        <td class="${colCls("instagramable")}">${fmt(avg.instagramable)}</td>
+        <td class="${colCls("sellable")}">${fmt(avg.sellable)}</td>
+        <td class="${colCls("cool")}">${fmt(avg.cool)}</td>
       `;
       leaderboardBody.appendChild(tr);
-    }
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function escapeAttr(str) {
-    return escapeHtml(str).replace(/'/g, "&#39;");
+    });
   }
 
   function renderAll() {
@@ -476,21 +470,19 @@
     renderLeaderboard(events);
   }
 
-  function syncToolbar() {
-    document.querySelectorAll("[data-view]").forEach((btn) => {
-      const active = btn.dataset.view === currentView;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", active ? "true" : "false");
+  function syncNav() {
+    document.querySelectorAll("[data-view]").forEach((a) => {
+      a.classList.toggle("is-active", a.dataset.view === currentView);
     });
-    document.querySelectorAll("[data-source]").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.source === currentSource);
+    document.querySelectorAll("[data-source]").forEach((a) => {
+      a.classList.toggle("is-active", a.dataset.source === currentSource);
     });
     scheduleEl.classList.toggle("is-hidden", currentView !== "schedule");
     leaderboardSection.classList.toggle("is-hidden", currentView !== "leaderboard");
   }
 
   async function loadCalendar() {
-    syncToolbar();
+    syncNav();
     const src = currentSource === "live" ? "../data/live.json" : "../data/draft.json";
     try {
       const resp = await fetch(`${src}?t=${Date.now()}`, { cache: "no-store" });
@@ -500,46 +492,67 @@
       const weekLabel = calendarData.iso_week != null ? `CALENDAR · WEEK ${pad2(calendarData.iso_week)}` : "CALENDAR";
       titleEl.textContent = weekLabel;
       rangeEl.textContent = calendarData.date_range || "";
-      document.title = `${weekLabel} — HotOrNot Experiment`;
+      document.title = `${weekLabel} — HotOrNot`;
+
+      const vParts = [];
+      if (currentSource === "draft") {
+        vParts.push(calendarData.draft_version != null ? `draft #${calendarData.draft_version}` : "draft");
+      } else {
+        vParts.push("live");
+      }
+      if (calendarData.generated_at) {
+        const d = new Date(calendarData.generated_at);
+        if (!Number.isNaN(d.getTime())) {
+          vParts.push(`${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}. ${pad2(d.getHours())}:${pad2(d.getMinutes())}`);
+        }
+      }
+      versionLineEl.textContent = vParts.join(" · ");
+
       startCountdown(calendarData.countdown_target_iso);
       renderAll();
     } catch (err) {
       titleEl.textContent = "CALENDAR";
       rangeEl.textContent = "";
+      versionLineEl.textContent = "";
       scheduleEl.innerHTML = `<p class="empty-state">Could not load ${currentSource} data (${escapeHtml(err.message)}).</p>`;
     }
   }
 
-  document.querySelectorAll("[data-view]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currentView = btn.dataset.view;
-      syncToolbar();
+  document.querySelectorAll("[data-view]").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      currentView = a.dataset.view;
+      syncNav();
     });
   });
 
-  document.querySelectorAll("[data-source]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (currentSource === btn.dataset.source) return;
-      currentSource = btn.dataset.source;
+  document.querySelectorAll("[data-source]").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (currentSource === a.dataset.source) return;
+      currentSource = a.dataset.source;
       openDrawerId = null;
       loadCalendar();
     });
   });
 
-  document.querySelectorAll(".lb-table th[data-sort]").forEach((th) => {
-    th.addEventListener("click", () => {
-      const col = th.dataset.sort;
-      if (currentSort.column === col) {
-        currentSort.desc = !currentSort.desc;
-      } else {
-        currentSort.column = col;
-        currentSort.desc = true;
-      }
+  document.querySelectorAll("[data-cat]").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      activeCategory = a.dataset.cat;
       renderAll();
     });
   });
 
-  document.getElementById("reset-votes").addEventListener("click", () => {
+  document.querySelectorAll("[data-cat-head]").forEach((th) => {
+    th.addEventListener("click", () => {
+      activeCategory = th.dataset.catHead;
+      renderAll();
+    });
+  });
+
+  document.getElementById("reset-votes").addEventListener("click", (e) => {
+    e.preventDefault();
     localStorage.removeItem(STORAGE_KEY);
     draftCriteria = {};
     renderAll();
