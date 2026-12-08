@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Vienna Art Calendar — Draft Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-mode="draft" data-src="../data/draft.json">
+  <div class="draft-badge" aria-label="Draft preview">DRAFT</div>
+  <div class="countdown" id="countdown" aria-label="Countdown to next week's calendar">00:00:00</div>
+
+  <main class="page">
+    <header class="calendar-header" id="calendar-header">
+      <div class="calendar-title">CALENDAR</div>
+      <div class="calendar-range">Loading draft…</div>
+    </header>
+
+    <section class="calendar-days" id="calendar-days" aria-live="polite"></section>
+  </main>
+
+  <script src="../calendar.js" defer></script>
+</body>
+</html>

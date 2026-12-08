@@ -1,0 +1,226 @@
+:root {
+  --bg: #ffffff;
+  --ink: #111111;
+  --muted: #666666;
+  --stroke: #6e6e6e;
+
+  /* Editorial muted palette cycling across exhibition titles */
+  --title-0: #4ba373; /* sage green */
+  --title-1: #3b6ea5; /* steel blue */
+  --title-2: #9b8b4d; /* warm olive / ochre */
+  --title-3: #a4569b; /* muted orchid */
+  --title-4: #c96b59; /* terracotta coral */
+  --title-5: #8c72a6; /* dusty lavender */
+  --title-6: #4ca65a; /* leaf green */
+  --title-7: #3f74a8; /* cerulean blue */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-size: clamp(16px, 1.4vw + 13px, 19px);
+  line-height: 1.4;
+}
+
+/* Subtle top-left badge shown only on /draft/ */
+.draft-badge {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 20;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #8a5a00;
+  background: #fff7e6;
+  border: 1px solid #f0d7a0;
+  border-radius: 999px;
+  padding: 4px 10px;
+  user-select: none;
+}
+
+/* Vertical hollow countdown in top-right corner (reads bottom-to-top) */
+.countdown {
+  position: fixed;
+  top: clamp(14px, 2.6vw, 28px);
+  right: clamp(10px, 2.4vw, 28px);
+  z-index: 10;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(1.25rem, 3.2vw, 2.15rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: transparent;
+  -webkit-text-stroke: 1.1px var(--stroke);
+  text-shadow: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Centered calendar column with safe margins for the vertical countdown */
+.page {
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 56px) clamp(46px, 8vw, 72px) clamp(56px, 9vw, 96px);
+  text-align: center;
+}
+
+.calendar-header {
+  margin-bottom: clamp(28px, 4.5vw, 40px);
+}
+
+.calendar-title {
+  font-size: clamp(0.95rem, 1vw + 0.72rem, 1.12rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.calendar-range {
+  margin-top: 2px;
+  font-size: clamp(0.95rem, 1vw + 0.72rem, 1.12rem);
+  font-weight: 400;
+}
+
+.day-section {
+  margin-top: clamp(30px, 5vw, 44px);
+}
+
+.day-section:first-child {
+  margin-top: 0;
+}
+
+.day-heading {
+  margin: 0 0 clamp(20px, 3.2vw, 28px);
+  font-size: clamp(0.95rem, 1vw + 0.72rem, 1.1rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.event-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 3.6vw, 32px);
+}
+
+.event-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.event-title {
+  color: var(--event-color, var(--ink));
+  text-decoration: none;
+  font-weight: 400;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  transition: opacity 0.16s ease, text-decoration-color 0.16s ease;
+}
+
+a.event-title:hover,
+a.event-title:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  outline: none;
+}
+
+a.event-title:focus-visible {
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.25);
+}
+
+.event-title-unlinked {
+  cursor: default;
+}
+
+.event-missing-link {
+  display: inline-block;
+  margin-left: 6px;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.65em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #9a3412;
+  background: #ffedd5;
+  border-radius: 4px;
+  padding: 1px 5px;
+  vertical-align: middle;
+}
+
+.event-artists {
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.event-meta {
+  color: var(--ink);
+}
+
+.empty-state {
+  margin-top: 48px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Mobile fine-tuning */
+@media (max-width: 480px) {
+  .countdown {
+    top: 14px;
+    right: 8px;
+    font-size: 1.25rem;
+    -webkit-text-stroke: 0.95px var(--stroke);
+  }
+
+  .draft-badge {
+    top: 12px;
+    left: 10px;
+    font-size: 9px;
+    padding: 3px 8px;
+  }
+
+  .page {
+    padding: 26px 40px 56px;
+  }
+}
+
+/* Respect reduced motion / print */
+@media print {
+  .countdown,
+  .draft-badge {
+    display: none;
+  }
+
+  .page {
+    padding: 20px;
+  }
+}

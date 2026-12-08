@@ -1,0 +1,91 @@
+{
+  "iso_year": 2026,
+  "iso_week": 49,
+  "monday": "2026-11-30",
+  "sunday": "2026-12-06",
+  "date_range": "30.11. – 06.12.2026",
+  "countdown_target_iso": "2026-12-13T18:00:00+01:00",
+  "generated_at": "2026-12-08T12:00:00+01:00",
+  "events": [
+    {
+      "date": "2026-12-01",
+      "day_label": "TUE · 01 DEC",
+      "title": "glossary",
+      "artists": "Sven Jirka",
+      "venue": "plateau",
+      "time": "18:00",
+      "time_guessed": false,
+      "url": "https://plateau.wien/"
+    },
+    {
+      "date": "2026-12-01",
+      "day_label": "TUE · 01 DEC",
+      "title": "The Stones of Debris",
+      "artists": "Group Exhibition",
+      "venue": "Galerie Martin Janda",
+      "time": "19:00",
+      "time_guessed": false,
+      "url": "https://www.martinjanda.at/"
+    },
+    {
+      "date": "2026-12-01",
+      "day_label": "TUE · 01 DEC",
+      "title": "Deutschland Österreich Schweiz",
+      "artists": "100 Beste Plakate 25",
+      "venue": "MAK",
+      "time": "19:00",
+      "time_guessed": false,
+      "url": "https://www.mak.at/"
+    },
+    {
+      "date": "2026-12-02",
+      "day_label": "WED · 02 DEC",
+      "title": "Kunsthalle Wien Preis 2026",
+      "artists": "Lotti Brockmann, Valentino Skarwan",
+      "venue": "Kunsthalle Wien Karlsplatz",
+      "time": "18:00",
+      "time_guessed": false,
+      "url": "https://kunsthallewien.at/"
+    },
+    {
+      "date": "2026-12-03",
+      "day_label": "THU · 03 DEC",
+      "title": "Waves - Recede - Reform",
+      "artists": "Group Exhibition",
+      "venue": "philomena+",
+      "time": "18:00",
+      "time_guessed": false,
+      "url": "https://philomena.plus/"
+    },
+    {
+      "date": "2026-12-03",
+      "day_label": "THU · 03 DEC",
+      "title": "Moving Cause / White Forest / Travelling Backwards Along the Paths Taken by People Who Left Their Country",
+      "artists": "Iza Tarasewicz, Beaux Mendes, Yoshinori Niwa",
+      "venue": "Secession",
+      "time": "19:00",
+      "time_guessed": false,
+      "url": "https://secession.at/"
+    },
+    {
+      "date": "2026-12-03",
+      "day_label": "THU · 03 DEC",
+      "title": "Falsche Wahrheiten",
+      "artists": "Group Exhibition",
+      "venue": "Westlicht",
+      "time": "19:00",
+      "time_guessed": false,
+      "url": "https://www.westlicht.com/"
+    },
+    {
+      "date": "2026-12-04",
+      "day_label": "FRI · 04 DEC",
+      "title": "Exuviae",
+      "artists": "Verena Paravel",
+      "venue": "Mumok",
+      "time": "19:00",
+      "time_guessed": false,
+      "url": "https://www.mumok.at/"
+    }
+  ]
+}

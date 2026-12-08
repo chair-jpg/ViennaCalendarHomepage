@@ -1,0 +1,218 @@
+(() => {
+  const PALETTE_SIZE = 8;
+  const body = document.body;
+  const mode = body.dataset.mode || "live";
+  const dataSrc = body.dataset.src || "./data/live.json";
+
+  const headerEl = document.getElementById("calendar-header");
+  const daysEl = document.getElementById("calendar-days");
+  const countdownEl = document.getElementById("countdown");
+
+  let countdownTimerId = null;
+
+  function pad2(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function startCountdown(targetIso) {
+    if (countdownTimerId) {
+      clearInterval(countdownTimerId);
+      countdownTimerId = null;
+    }
+    if (!targetIso || !countdownEl) {
+      return;
+    }
+
+    const targetMs = Date.parse(targetIso);
+    if (Number.isNaN(targetMs)) {
+      countdownEl.textContent = "00:00:00";
+      return;
+    }
+
+    function update() {
+      const diffSec = Math.max(0, Math.floor((targetMs - Date.now()) / 1000));
+      const hours = Math.floor(diffSec / 3600);
+      const minutes = Math.floor((diffSec % 3600) / 60);
+      const seconds = diffSec % 60;
+      const hoursStr = hours >= 100 ? String(hours) : pad2(hours);
+      countdownEl.textContent = `${hoursStr}:${pad2(minutes)}:${pad2(seconds)}`;
+    }
+
+    update();
+    countdownTimerId = setInterval(update, 1000);
+  }
+
+  function formatDayLabel(dateIso, fallbackLabel) {
+    if (fallbackLabel) {
+      return fallbackLabel;
+    }
+    const parts = (dateIso || "").split("-").map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) {
+      return dateIso || "";
+    }
+    const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+    const weekday = d.toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" }).toUpperCase();
+    const month = d.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" }).toUpperCase();
+    return `${weekday} · ${pad2(parts[2])} ${month}`;
+  }
+
+  function normalizeTokens(text) {
+    return new Set(
+      (text || "")
+        .toLowerCase()
+        .normalize("NFKD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .split(/[^a-z0-9]+/)
+        .filter((t) => t.length > 1)
+    );
+  }
+
+  function artistsRedundantWithTitle(artists, title) {
+    const artistTokens = normalizeTokens(artists);
+    if (artistTokens.size === 0) return true;
+    const titleTokens = normalizeTokens(title);
+    for (const token of artistTokens) {
+      if (!titleTokens.has(token)) return false;
+    }
+    return true;
+  }
+
+  function renderCalendar(data) {
+    const isoWeek = data.iso_week != null ? pad2(data.iso_week) : "";
+    const titleText = isoWeek ? `CALENDAR · WEEK ${isoWeek}` : "CALENDAR";
+    const rangeText = data.date_range || "";
+
+    document.title = mode === "draft"
+      ? `${titleText} — Draft Preview`
+      : `${titleText} · Vienna Art Calendar`;
+
+    headerEl.innerHTML = "";
+    const titleDiv = document.createElement("div");
+    titleDiv.className = "calendar-title";
+    titleDiv.textContent = titleText;
+    headerEl.appendChild(titleDiv);
+
+    if (rangeText) {
+      const rangeDiv = document.createElement("div");
+      rangeDiv.className = "calendar-range";
+      rangeDiv.textContent = rangeText;
+      headerEl.appendChild(rangeDiv);
+    }
+
+    startCountdown(data.countdown_target_iso);
+
+    const events = Array.isArray(data.events) ? data.events : [];
+    daysEl.innerHTML = "";
+
+    if (events.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent = mode === "draft"
+        ? "No draft openings available yet."
+        : "No openings scheduled for this week.";
+      daysEl.appendChild(empty);
+      return;
+    }
+
+    // Group events by date preserving order
+    const groups = new Map();
+    for (const ev of events) {
+      const key = ev.date || "";
+      if (!groups.has(key)) {
+        groups.set(key, {
+          date: key,
+          label: formatDayLabel(key, ev.day_label),
+          items: [],
+        });
+      }
+      groups.get(key).items.push(ev);
+    }
+
+    let colorIndex = 0;
+
+    for (const group of groups.values()) {
+      const section = document.createElement("section");
+      section.className = "day-section";
+
+      const heading = document.createElement("h2");
+      heading.className = "day-heading";
+      heading.textContent = group.label;
+      section.appendChild(heading);
+
+      const list = document.createElement("ul");
+      list.className = "event-list";
+
+      for (const ev of group.items) {
+        const li = document.createElement("li");
+        li.className = "event-item";
+        li.style.setProperty("--event-color", `var(--title-${colorIndex % PALETTE_SIZE})`);
+        colorIndex += 1;
+
+        const url = (ev.url || "").trim();
+        let titleEl;
+        if (url && /^https?:\/\//i.test(url)) {
+          titleEl = document.createElement("a");
+          titleEl.href = url;
+          titleEl.target = "_blank";
+          titleEl.rel = "noopener noreferrer";
+          titleEl.className = "event-title";
+          titleEl.textContent = ev.title || "Untitled";
+        } else {
+          titleEl = document.createElement("span");
+          titleEl.className = "event-title event-title-unlinked";
+          titleEl.textContent = ev.title || "Untitled";
+          if (mode === "draft") {
+            const badge = document.createElement("span");
+            badge.className = "event-missing-link";
+            badge.textContent = "LINK TO VERIFY";
+            titleEl.appendChild(badge);
+          }
+        }
+        li.appendChild(titleEl);
+
+        const artists = (ev.artists || "").trim();
+        if (artists && !artistsRedundantWithTitle(artists, ev.title || "")) {
+          const artistsEl = document.createElement("div");
+          artistsEl.className = "event-artists";
+          artistsEl.textContent = artists;
+          li.appendChild(artistsEl);
+        }
+
+        const venue = (ev.venue || "").trim();
+        const timeBase = (ev.time || "").trim();
+        const timeDisplay = timeBase + (ev.time_guessed && mode === "draft" ? "?" : "");
+        const metaParts = [venue, timeDisplay].filter(Boolean);
+        if (metaParts.length > 0) {
+          const metaEl = document.createElement("div");
+          metaEl.className = "event-meta";
+          metaEl.textContent = metaParts.join(" · ");
+          li.appendChild(metaEl);
+        }
+
+        list.appendChild(li);
+      }
+
+      section.appendChild(list);
+      daysEl.appendChild(section);
+    }
+  }
+
+  async function load() {
+    try {
+      const separator = dataSrc.includes("?") ? "&" : "?";
+      const response = await fetch(`${dataSrc}${separator}t=${Date.now()}`, {
+        cache: "no-store",
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const data = await response.json();
+      renderCalendar(data);
+    } catch (err) {
+      headerEl.innerHTML = '<div class="calendar-title">CALENDAR</div>';
+      daysEl.innerHTML = `<p class="empty-state">Could not load calendar data (${err.message}).</p>`;
+    }
+  }
+
+  load();
+})();
