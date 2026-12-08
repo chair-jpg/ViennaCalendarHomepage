@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Vienna Art Calendar — Hot or Not (Experiment)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="../" class="header-star" title="Back to Classic Calendar" aria-label="Back to Classic Calendar">
+    <img src="./star.png" alt="Rotating Star">
+  </a>
+
+  <div class="countdown" id="countdown" aria-label="Countdown to next week's calendar">00:00:00</div>
+
+  <main class="container">
+    <header class="cal-header">
+      <div class="cal-kicker" id="cal-title">CALENDAR</div>
+      <div class="cal-range" id="cal-range">Loading…</div>
+
+      <nav class="toolbar" aria-label="Calendar controls">
+        <div class="seg-group" role="tablist" aria-label="View mode">
+          <button type="button" class="seg-btn is-active" data-view="schedule" role="tab" aria-selected="true">Schedule</button>
+          <button type="button" class="seg-btn" data-view="leaderboard" role="tab" aria-selected="false">Leaderboard ★</button>
+        </div>
+
+        <div class="seg-group" aria-label="Data source">
+          <button type="button" class="seg-btn is-active" data-source="draft">Draft</button>
+          <button type="button" class="seg-btn" data-source="live">Live</button>
+        </div>
+      </nav>
+    </header>
+
+    <section id="view-schedule" class="view-panel" aria-live="polite"></section>
+
+    <section id="view-leaderboard" class="view-panel is-hidden" aria-live="polite">
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th class="col-title" data-sort="title">Show</th>
+            <th class="score-main" data-sort="overall">Overall ★</th>
+            <th class="score" data-sort="satisfaction">Satis.</th>
+            <th class="score" data-sort="relevance">Relev.</th>
+            <th class="score" data-sort="instagramable">Insta.</th>
+            <th class="score" data-sort="sellable">Sell.</th>
+            <th class="score" data-sort="cool">Cool</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body"></tbody>
+      </table>
+    </section>
+
+    <footer class="cal-footer">
+      <span>Experimental HotOrNot rating prototype · ratings saved locally in your browser</span>
+      <span class="footer-sep">·</span>
+      <button type="button" class="link-btn" id="reset-votes">Reset local votes</button>
+      <span class="footer-sep">·</span>
+      <a href="../" class="footer-link">Classic view</a>
+    </footer>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
