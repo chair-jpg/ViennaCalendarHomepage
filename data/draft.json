@@ -5,13 +5,13 @@
   "sunday": "2026-12-13",
   "date_range": "07.12. – 13.12.2026",
   "countdown_target_iso": "2026-12-13T18:00:00+01:00",
-  "generated_at": "2026-12-09T12:02:51+01:00",
+  "generated_at": "2026-12-09T12:14:31+01:00",
   "events": [
     {
       "date": "2026-12-09",
       "day_label": "WED · 09 DEC",
       "title": "I Didn't See You There",
-      "artists": "Group Exhibition",
+      "artists": "Patrícia Peixoto, Alevtina Lyapunova",
       "venue": "DAS WEISSE HAUS",
       "time": "18:00",
       "time_guessed": false,
@@ -40,17 +40,7 @@
     {
       "date": "2026-12-10",
       "day_label": "THU · 10 DEC",
-      "title": "Marcia Hafif & K.R.H. Sonderborg",
-      "artists": "Marcia Hafif, K.R.H. Sonderborg",
-      "venue": "Galerie Hubert Winter",
-      "time": "18:00",
-      "time_guessed": false,
-      "url": "http://galeriewinter.at/"
-    },
-    {
-      "date": "2026-12-10",
-      "day_label": "THU · 10 DEC",
-      "title": "Magnets in the sun / Lannwit / Focus On Jules Carlito Beurrier-Loncan",
+      "title": "Magnets in the Sun / Lannwit",
       "artists": "Alicia Viebrock, Jules Carlito Beurrier-Loncan",
       "venue": "Galerie Kandlhofer",
       "time": "18:00",
@@ -65,7 +55,7 @@
       "venue": "Sophie Tappeiner",
       "time": "18:00",
       "time_guessed": false,
-      "url": "https://www.sophietappeiner.com/exhibition/material-turn/"
+      "url": "https://www.artmagazine.cc/content141025.html"
     },
     {
       "date": "2026-12-10",
@@ -85,7 +75,7 @@
       "venue": "Bildraum 01",
       "time": "19:00",
       "time_guessed": false,
-      "url": "https://bildrecht.at/bildraum/bildraum-01/herbert-stattler-spitzenwaren/"
+      "url": "https://bildrecht.at/"
     },
     {
       "date": "2026-12-10",
@@ -108,5 +98,5 @@
       "url": "https://shore-gallery.eu/?utm_campaign=Arjan%20Stockhausen:%20Hier&utm_medium=email&utm_source=newsletter"
     }
   ],
-  "draft_version": 3
+  "draft_version": 4
 }
