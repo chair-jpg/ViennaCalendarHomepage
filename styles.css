@@ -237,7 +237,7 @@ a.event-title:focus-visible {
 .network-link {
   display: inline-flex;
   align-items: center;
-  color: #4a4a46;
+  color: #5d5d58;
   text-decoration: none;
   transition: color 0.18s ease;
 }
@@ -261,7 +261,7 @@ a.event-title:focus-visible {
 
 .network-link:hover,
 .network-link:focus-visible {
-  color: #b8b8b2;
+  color: #cfcfc9;
   outline: none;
 }
 
