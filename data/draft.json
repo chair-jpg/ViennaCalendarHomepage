@@ -5,13 +5,13 @@
   "sunday": "2026-12-13",
   "date_range": "07.12. – 13.12.2026",
   "countdown_target_iso": "2026-12-13T18:00:00+01:00",
-  "generated_at": "2026-12-08T14:47:14+01:00",
+  "generated_at": "2026-12-09T10:22:20+01:00",
   "events": [
     {
       "date": "2026-12-09",
       "day_label": "WED · 09 DEC",
       "title": "I Didn't See You There",
-      "artists": "Patrícia Peixoto, Alevtina Lyapunova",
+      "artists": "Group Exhibition",
       "venue": "DAS WEISSE HAUS",
       "time": "18:00",
       "time_guessed": false,
@@ -41,7 +41,7 @@
       "date": "2026-12-10",
       "day_label": "THU · 10 DEC",
       "title": "Marcia Hafif & K.R.H. Sonderborg",
-      "artists": "Marcia Hafif, K.R.H. Sonderborg",
+      "artists": "Group Exhibition",
       "venue": "Galerie Hubert Winter",
       "time": "18:00",
       "time_guessed": false,
@@ -50,7 +50,7 @@
     {
       "date": "2026-12-10",
       "day_label": "THU · 10 DEC",
-      "title": "Focus On Jules Carlito Beurrier-Loncan / Magnets in the sun / Lannwit",
+      "title": "Focus On / Magnets in the Sun / Lannwit",
       "artists": "Jules Carlito Beurrier-Loncan, Alicia Viebrock",
       "venue": "Galerie Kandlhofer",
       "time": "18:00",
@@ -76,6 +76,16 @@
       "time": "18:00",
       "time_guessed": false,
       "url": "https://vinvin.eu/exhibitions/lydia-ricci-its-whats-inside"
+    },
+    {
+      "date": "2026-12-10",
+      "day_label": "THU · 10 DEC",
+      "title": "Last tour Felix Lenz",
+      "artists": "Felix Lenz",
+      "venue": "discotec",
+      "time": "18:30",
+      "time_guessed": false,
+      "url": "https://discotec.art/"
     },
     {
       "date": "2026-12-10",
@@ -110,8 +120,8 @@
     {
       "date": "2026-12-11",
       "day_label": "FRI · 11 DEC",
-      "title": "Hier",
-      "artists": "Arjan",
+      "title": "Hier Arjan",
+      "artists": "",
       "venue": "Shore",
       "time": "19:00",
       "time_guessed": false,
