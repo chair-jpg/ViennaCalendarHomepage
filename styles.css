@@ -1,18 +1,19 @@
 :root {
-  --bg: #ffffff;
-  --ink: #111111;
-  --muted: #666666;
-  --stroke: #6e6e6e;
+  color-scheme: dark;
+  --bg: #000000;
+  --ink: #f4f4f2;
+  --ink-soft: #d4d4ce;
+  --muted: #8a8a84;
 
-  /* Editorial muted palette cycling across exhibition titles */
-  --title-0: #4ba373; /* sage green */
-  --title-1: #3b6ea5; /* steel blue */
-  --title-2: #9b8b4d; /* warm olive / ochre */
-  --title-3: #a4569b; /* muted orchid */
-  --title-4: #c96b59; /* terracotta coral */
-  --title-5: #8c72a6; /* dusty lavender */
-  --title-6: #4ca65a; /* leaf green */
-  --title-7: #3f74a8; /* cerulean blue */
+  /* Luminous nocturnal palette matching the dark mockup */
+  --title-0: #55d187; /* mint emerald */
+  --title-1: #5a96f5; /* cobalt blue */
+  --title-2: #d6ba63; /* warm ochre gold */
+  --title-3: #d874cc; /* glowing orchid */
+  --title-4: #f0745f; /* coral terracotta */
+  --title-5: #b192f0; /* luminous lavender */
+  --title-6: #4cd476; /* leaf green */
+  --title-7: #5ea0eb; /* sky steel blue */
 }
 
 *,
@@ -35,73 +36,74 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: "Lora", Georgia, "Times New Roman", serif;
-  font-size: clamp(16px, 1.4vw + 13px, 19px);
-  line-height: 1.4;
+  font-size: 16px;
+  line-height: 1.35;
 }
 
 /* Minimal top-left indicator shown only on /draft/ */
 .draft-badge {
   position: fixed;
-  top: 18px;
-  left: 18px;
+  top: 16px;
+  left: 16px;
   z-index: 20;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.03em;
-  color: #888888;
+  color: #666666;
   user-select: none;
 }
 
-/* Vertical hollow countdown in top-right corner (reads bottom-to-top) */
+/* Crisp white vertical countdown in top-right corner (reads bottom-to-top) */
 .countdown {
   position: fixed;
-  top: clamp(14px, 2.6vw, 28px);
-  right: clamp(10px, 2.4vw, 28px);
+  top: clamp(14px, 2.4vw, 24px);
+  right: clamp(8px, 2.2vw, 24px);
   z-index: 10;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   font-family: "Lora", Georgia, "Times New Roman", serif;
   font-weight: 700;
-  font-size: clamp(1.25rem, 3.2vw, 2.15rem);
+  font-size: clamp(1.05rem, 2.6vw, 1.9rem);
   line-height: 1;
   letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
-  color: transparent;
-  -webkit-text-stroke: 1.1px var(--stroke);
-  text-shadow: none;
+  color: #ffffff;
   user-select: none;
   pointer-events: none;
 }
 
-/* Centered calendar column with safe margins for the vertical countdown */
+/* Centered poster column */
 .page {
   width: 100%;
-  max-width: 660px;
+  max-width: 540px;
   margin: 0 auto;
-  padding: clamp(28px, 5vw, 56px) clamp(46px, 8vw, 72px) clamp(56px, 9vw, 96px);
+  padding: clamp(24px, 4.5vw, 48px) clamp(28px, 6vw, 52px) clamp(44px, 7vw, 80px);
   text-align: center;
 }
 
 .calendar-header {
-  margin-bottom: clamp(28px, 4.5vw, 40px);
+  margin-bottom: clamp(22px, 4vw, 40px);
 }
 
 .calendar-title {
-  font-size: clamp(0.95rem, 1vw + 0.72rem, 1.12rem);
+  font-size: clamp(0.82rem, 0.7vw + 0.68rem, 1rem);
   font-weight: 400;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  color: var(--ink);
 }
 
 .calendar-range {
   margin-top: 2px;
-  font-size: clamp(0.95rem, 1vw + 0.72rem, 1.12rem);
+  font-size: clamp(0.8rem, 0.65vw + 0.66rem, 0.96rem);
   font-weight: 400;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 .day-section {
-  margin-top: clamp(30px, 5vw, 44px);
+  margin-top: clamp(26px, 4.5vw, 44px);
 }
 
 .day-section:first-child {
@@ -109,11 +111,12 @@ body {
 }
 
 .day-heading {
-  margin: 0 0 clamp(20px, 3.2vw, 28px);
-  font-size: clamp(0.95rem, 1vw + 0.72rem, 1.1rem);
+  margin: 0 0 clamp(12px, 2.4vw, 22px);
+  font-size: clamp(0.84rem, 0.7vw + 0.7rem, 1.05rem);
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: #ffffff;
 }
 
 .event-list {
@@ -122,7 +125,7 @@ body {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: clamp(22px, 3.6vw, 32px);
+  gap: clamp(14px, 2.6vw, 22px);
 }
 
 .event-item {
@@ -135,11 +138,13 @@ body {
 .event-title {
   color: var(--event-color, var(--ink));
   text-decoration: none;
-  font-weight: 400;
+  font-size: clamp(0.92rem, 0.85vw + 0.74rem, 1.15rem);
+  font-weight: 500;
+  line-height: 1.25;
   text-wrap: balance;
   overflow-wrap: break-word;
   hyphens: auto;
-  transition: opacity 0.16s ease, text-decoration-color 0.16s ease;
+  transition: opacity 0.14s ease;
 }
 
 a.event-title:hover,
@@ -152,7 +157,7 @@ a.event-title:focus-visible {
 
 a.event-title:focus-visible {
   border-radius: 2px;
-  box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.25);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
 }
 
 .event-title-unlinked {
@@ -162,54 +167,114 @@ a.event-title:focus-visible {
 .event-missing-link {
   display: inline-block;
   margin-left: 6px;
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.65em;
-  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.62em;
+  font-weight: 500;
   letter-spacing: 0.04em;
-  color: #9a3412;
-  background: #ffedd5;
-  border-radius: 4px;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 3px;
   padding: 1px 5px;
   vertical-align: middle;
 }
 
 .event-artists {
+  font-size: clamp(0.82rem, 0.65vw + 0.68rem, 0.98rem);
+  font-weight: 400;
+  line-height: 1.26;
   color: var(--ink);
   text-wrap: balance;
 }
 
 .event-meta {
-  color: var(--ink);
+  font-size: clamp(0.78rem, 0.55vw + 0.66rem, 0.92rem);
+  line-height: 1.26;
+  color: var(--ink-soft);
+}
+
+.event-venue {
+  font-style: normal;
+}
+
+.event-time {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
 }
 
 .empty-state {
-  margin-top: 48px;
+  margin-top: 40px;
   color: var(--muted);
   font-style: italic;
 }
 
-/* Mobile fine-tuning */
-@media (max-width: 480px) {
+/* Compact mobile poster sizing so the full week fits with minimal scrolling */
+@media (max-width: 560px) {
   .countdown {
-    top: 14px;
-    right: 8px;
-    font-size: 1.25rem;
-    -webkit-text-stroke: 0.95px var(--stroke);
+    top: 12px;
+    right: 7px;
+    font-size: 1.02rem;
   }
 
   .draft-badge {
-    top: 12px;
-    left: 12px;
-    font-size: 10px;
+    top: 10px;
+    left: 10px;
+    font-size: 9.5px;
   }
 
   .page {
-    padding: 26px 40px 56px;
+    padding: 20px 28px 36px;
+  }
+
+  .calendar-header {
+    margin-bottom: 20px;
+  }
+
+  .calendar-title {
+    font-size: 12.5px;
+  }
+
+  .calendar-range {
+    font-size: 12.5px;
+  }
+
+  .day-section {
+    margin-top: 24px;
+  }
+
+  .day-heading {
+    margin-bottom: 11px;
+    font-size: 13px;
+  }
+
+  .event-list {
+    gap: 13px;
+  }
+
+  .event-title {
+    font-size: 14.5px;
+    line-height: 1.22;
+  }
+
+  .event-artists {
+    font-size: 13px;
+    line-height: 1.22;
+  }
+
+  .event-meta {
+    font-size: 12.5px;
+    line-height: 1.22;
   }
 }
 
-/* Respect reduced motion / print */
 @media print {
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --ink: #111111;
+    --ink-soft: #444444;
+  }
+
   .countdown,
   .draft-badge {
     display: none;

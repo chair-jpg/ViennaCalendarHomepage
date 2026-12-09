@@ -198,11 +198,24 @@
         const venue = (ev.venue || "").trim();
         const timeBase = (ev.time || "").trim();
         const timeDisplay = timeBase + (ev.time_guessed && mode === "draft" ? "?" : "");
-        const metaParts = [venue, timeDisplay].filter(Boolean);
-        if (metaParts.length > 0) {
+        if (venue || timeDisplay) {
           const metaEl = document.createElement("div");
           metaEl.className = "event-meta";
-          metaEl.textContent = metaParts.join(" · ");
+          if (venue) {
+            const venueSpan = document.createElement("span");
+            venueSpan.className = "event-venue";
+            venueSpan.textContent = venue;
+            metaEl.appendChild(venueSpan);
+          }
+          if (venue && timeDisplay) {
+            metaEl.appendChild(document.createTextNode(" · "));
+          }
+          if (timeDisplay) {
+            const timeSpan = document.createElement("span");
+            timeSpan.className = "event-time";
+            timeSpan.textContent = timeDisplay;
+            metaEl.appendChild(timeSpan);
+          }
           li.appendChild(metaEl);
         }
 
