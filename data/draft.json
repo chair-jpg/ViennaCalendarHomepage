@@ -1,52 +1,112 @@
 {
   "iso_year": 2026,
-  "iso_week": 51,
-  "monday": "2026-12-14",
-  "sunday": "2026-12-20",
-  "date_range": "14.12. – 20.12.2026",
-  "countdown_target_iso": "2026-12-20T18:00:00+01:00",
-  "generated_at": "2026-12-09T11:37:15+01:00",
+  "iso_week": 50,
+  "monday": "2026-12-07",
+  "sunday": "2026-12-13",
+  "date_range": "07.12. – 13.12.2026",
+  "countdown_target_iso": "2026-12-13T18:00:00+01:00",
+  "generated_at": "2026-12-09T11:41:31+01:00",
   "events": [
     {
-      "date": "2026-12-15",
-      "day_label": "TUE · 15 DEC",
-      "title": "Blenden",
-      "artists": "Tassilo Lantermann",
-      "venue": "STRABAG ART",
-      "time": "18:30",
+      "date": "2026-12-09",
+      "day_label": "WED · 09 DEC",
+      "title": "I Didn't See You There",
+      "artists": "Patrícia Peixoto, Alevtina Lyapunova",
+      "venue": "DAS WEISSE HAUS",
+      "time": "18:00",
       "time_guessed": false,
-      "url": "https://strabag.art/exhibitions/blenden-tassilo-lantermann"
+      "url": "https://dasweissehaus.at/exhibition/duo-ausstellung-i-didnt-see-you-there/"
     },
     {
-      "date": "2026-12-15",
-      "day_label": "TUE · 15 DEC",
-      "title": "Before Dark. Die Wiener Wohnkultur der Zwischenkriegszeit",
-      "artists": "",
-      "venue": "MAK",
+      "date": "2026-12-09",
+      "day_label": "WED · 09 DEC",
+      "title": "I can go back",
+      "artists": "Elliot Camarra",
+      "venue": "PART Residency",
+      "time": "18:00",
+      "time_guessed": false,
+      "url": "https://www.partresidency.at/programme/exhibition-opening-by-elliot-camarra-09-12-2026-6pm-the-hall"
+    },
+    {
+      "date": "2026-12-10",
+      "day_label": "THU · 10 DEC",
+      "title": "Tenki Hiramatsu",
+      "artists": "Tenki Hiramatsu",
+      "venue": "Commune",
+      "time": "18:00",
+      "time_guessed": false,
+      "url": "https://www.commune-gallery.com/exhibitions/35-tenki-hiramatsu/"
+    },
+    {
+      "date": "2026-12-10",
+      "day_label": "THU · 10 DEC",
+      "title": "Marcia Hafif & K.R.H. Sonderborg",
+      "artists": "Marcia Hafif, K.R.H. Sonderborg",
+      "venue": "Galerie Hubert Winter",
+      "time": "18:00",
+      "time_guessed": false,
+      "url": "http://galeriewinter.at/"
+    },
+    {
+      "date": "2026-12-10",
+      "day_label": "THU · 10 DEC",
+      "title": "Alicia Viebrock / Focus On",
+      "artists": "Alicia Viebrock, Jules Carlito Beurrier-Loncan",
+      "venue": "Galerie Kandlhofer",
+      "time": "18:00",
+      "time_guessed": false,
+      "url": "https://www.kandlhofer.com/de/exhibitions/forthcoming/"
+    },
+    {
+      "date": "2026-12-10",
+      "day_label": "THU · 10 DEC",
+      "title": "Material, turn",
+      "artists": "Group Exhibition",
+      "venue": "Sophie Tappeiner",
+      "time": "18:00",
+      "time_guessed": false,
+      "url": "https://www.sophietappeiner.com/exhibition/material-turn/"
+    },
+    {
+      "date": "2026-12-10",
+      "day_label": "THU · 10 DEC",
+      "title": "It's What's Inside",
+      "artists": "Lydia Ricci",
+      "venue": "VIN VIN",
+      "time": "18:00",
+      "time_guessed": false,
+      "url": "https://vinvin.eu/exhibitions/lydia-ricci-its-whats-inside"
+    },
+    {
+      "date": "2026-12-10",
+      "day_label": "THU · 10 DEC",
+      "title": "Spitzenwaren",
+      "artists": "Herbert Stattler",
+      "venue": "Bildraum 01",
       "time": "19:00",
       "time_guessed": false,
-      "url": "https://www.mak.at/veranstaltung/eroeffnung_before_dark_die_wiener_wohnkultur_der_zwischenkriegszeit_2026-12-15_1900"
+      "url": "https://bildrecht.at/bildraum/bildraum-01/herbert-stattler-spitzenwaren/"
     },
     {
-      "date": "2026-12-16",
-      "day_label": "WED · 16 DEC",
-      "title": "Msgr. Otto Mauer Preis 2026: Birke Gorm - woman cut composure",
-      "artists": "Birke Gorm",
-      "venue": "JesuitenFoyer",
-      "time": "18:00",
+      "date": "2026-12-10",
+      "day_label": "THU · 10 DEC",
+      "title": "anonym schreibt und ich lese",
+      "artists": "Meltem Rukiye",
+      "venue": "WAF Galerie",
+      "time": "19:00",
       "time_guessed": false,
-      "url": "https://jesuitenwien.at/veranstaltungsort/jesuitenfoyer/"
+      "url": "https://wafgalerie.com/"
     },
     {
-      "date": "2026-12-16",
-      "day_label": "WED · 16 DEC",
-      "title": "Unruheposition im Warteraum",
-      "artists": "Raphael Haider",
-      "venue": "MQ Art Box",
-      "time": "18:00",
+      "date": "2026-12-11",
+      "day_label": "FRI · 11 DEC",
+      "title": "Hier",
+      "artists": "Arjan Stockhausen",
+      "venue": "Shore",
+      "time": "19:00",
       "time_guessed": false,
-      "url": "https://www.esel.at/de/event/unruheposition-im-warteraum--0356Ykkr3MZYtiUwt65Czw"
+      "url": "https://shore-gallery.eu/?utm_campaign=Arjan%20Stockhausen:%20Hier&utm_medium=email&utm_source=newsletter"
     }
   ],
-  "draft_version": 1
+  "draft_version": 2
 }
