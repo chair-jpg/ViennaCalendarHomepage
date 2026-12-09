@@ -227,6 +227,48 @@ a.event-title:focus-visible {
   font-style: italic;
 }
 
+/* Generous quiet break + minimal Telegram network link at the bottom */
+.calendar-footer {
+  margin-top: clamp(280px, 42vh, 460px);
+  padding-bottom: 24px;
+  text-align: center;
+}
+
+.network-link {
+  display: inline-flex;
+  align-items: center;
+  color: #ffffff;
+  text-decoration: none;
+  transition: opacity 0.16s ease;
+}
+
+.network-name {
+  font-size: clamp(0.88rem, 0.7vw + 0.72rem, 1.02rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.network-arrow {
+  display: inline-block;
+  margin-left: 5px;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.82em;
+  opacity: 0.75;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.network-link:hover .network-arrow,
+.network-link:focus-visible .network-arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+.network-link:focus-visible {
+  outline: none;
+}
+
 /* Compact mobile poster sizing so the full week fits with minimal scrolling */
 @media (max-width: 560px) {
   .countdown {
@@ -292,6 +334,14 @@ a.event-title:focus-visible {
   .event-meta {
     font-size: 12.5px;
     line-height: 1.22;
+  }
+
+  .calendar-footer {
+    margin-top: 220px;
+  }
+
+  .network-name {
+    font-size: 13.5px;
   }
 }
 
