@@ -237,16 +237,16 @@ a.event-title:focus-visible {
 .network-link {
   display: inline-flex;
   align-items: center;
-  color: #ffffff;
+  color: #6e6e69;
   text-decoration: none;
-  transition: opacity 0.16s ease;
+  transition: color 0.18s ease;
 }
 
 .network-name {
   font-size: clamp(0.88rem, 0.7vw + 0.72rem, 1.02rem);
   font-weight: 400;
   letter-spacing: 0.03em;
-  color: #ffffff;
+  color: inherit;
   text-decoration: none;
 }
 
@@ -259,14 +259,16 @@ a.event-title:focus-visible {
   transition: transform 0.16s ease, opacity 0.16s ease;
 }
 
+.network-link:hover,
+.network-link:focus-visible {
+  color: #e4e4df;
+  outline: none;
+}
+
 .network-link:hover .network-arrow,
 .network-link:focus-visible .network-arrow {
   opacity: 1;
   transform: translate(2px, -2px);
-}
-
-.network-link:focus-visible {
-  outline: none;
 }
 
 /* Compact mobile poster sizing so the full week fits with minimal scrolling */
