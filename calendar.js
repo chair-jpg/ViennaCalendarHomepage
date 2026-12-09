@@ -15,6 +15,22 @@
     return String(n).padStart(2, "0");
   }
 
+  function getViennaTodayIso() {
+    try {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Vienna",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).formatToParts(new Date());
+      const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+      return `${map.year}-${map.month}-${map.day}`;
+    } catch (_e) {
+      const d = new Date();
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+  }
+
   function startCountdown(targetIso) {
     if (countdownTimerId) {
       clearInterval(countdownTimerId);
@@ -145,6 +161,7 @@
       groups.get(key).items.push(ev);
     }
 
+    const todayIso = getViennaTodayIso();
     let colorIndex = 0;
 
     for (const group of groups.values()) {
@@ -153,7 +170,15 @@
 
       const heading = document.createElement("h2");
       heading.className = "day-heading";
-      heading.textContent = group.label;
+      if (group.date === todayIso) {
+        const arrow = document.createElement("span");
+        arrow.className = "today-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "→";
+        heading.appendChild(arrow);
+        heading.setAttribute("aria-label", `${group.label} (Today)`);
+      }
+      heading.appendChild(document.createTextNode(group.label));
       section.appendChild(heading);
 
       const list = document.createElement("ul");
