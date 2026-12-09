@@ -1,91 +1,132 @@
 {
   "iso_year": 2026,
-  "iso_week": 49,
-  "monday": "2026-11-30",
-  "sunday": "2026-12-06",
-  "date_range": "30.11. – 06.12.2026",
+  "iso_week": 50,
+  "monday": "2026-12-07",
+  "sunday": "2026-12-13",
+  "date_range": "07.12. – 13.12.2026",
   "countdown_target_iso": "2026-12-13T18:00:00+01:00",
-  "generated_at": "2026-12-08T12:00:00+01:00",
+  "generated_at": "2026-12-09T10:22:20+01:00",
   "events": [
     {
-      "date": "2026-12-01",
-      "day_label": "TUE · 01 DEC",
-      "title": "glossary",
-      "artists": "Sven Jirka",
-      "venue": "plateau",
+      "date": "2026-12-09",
+      "day_label": "WED · 09 DEC",
+      "title": "I Didn't See You There",
+      "artists": "Group Exhibition",
+      "venue": "DAS WEISSE HAUS",
       "time": "18:00",
       "time_guessed": false,
-      "url": "https://plateau.wien/"
+      "url": "https://dasweissehaus.at/exhibition/duo-ausstellung-i-didnt-see-you-there/"
     },
     {
-      "date": "2026-12-01",
-      "day_label": "TUE · 01 DEC",
-      "title": "The Stones of Debris",
-      "artists": "Group Exhibition",
-      "venue": "Galerie Martin Janda",
-      "time": "19:00",
-      "time_guessed": false,
-      "url": "https://www.martinjanda.at/"
-    },
-    {
-      "date": "2026-12-01",
-      "day_label": "TUE · 01 DEC",
-      "title": "Deutschland Österreich Schweiz",
-      "artists": "100 Beste Plakate 25",
-      "venue": "MAK",
-      "time": "19:00",
-      "time_guessed": false,
-      "url": "https://www.mak.at/"
-    },
-    {
-      "date": "2026-12-02",
-      "day_label": "WED · 02 DEC",
-      "title": "Kunsthalle Wien Preis 2026",
-      "artists": "Lotti Brockmann, Valentino Skarwan",
-      "venue": "Kunsthalle Wien Karlsplatz",
+      "date": "2026-12-09",
+      "day_label": "WED · 09 DEC",
+      "title": "I can go back",
+      "artists": "Elliot Camarra",
+      "venue": "PART Residency",
       "time": "18:00",
       "time_guessed": false,
-      "url": "https://kunsthallewien.at/"
+      "url": "https://www.partresidency.at/programme/exhibition-opening-by-elliot-camarra-09-12-2026-6pm-the-hall"
     },
     {
-      "date": "2026-12-03",
-      "day_label": "THU · 03 DEC",
-      "title": "Waves - Recede - Reform",
-      "artists": "Group Exhibition",
-      "venue": "philomena+",
+      "date": "2026-12-10",
+      "day_label": "THU · 10 DEC",
+      "title": "Tenki Hiramatsu",
+      "artists": "Tenki Hiramatsu",
+      "venue": "Commune",
       "time": "18:00",
       "time_guessed": false,
-      "url": "https://philomena.plus/"
+      "url": "https://www.commune-gallery.com/exhibitions/35-tenki-hiramatsu/"
     },
     {
-      "date": "2026-12-03",
-      "day_label": "THU · 03 DEC",
-      "title": "Moving Cause / White Forest / Travelling Backwards Along the Paths Taken by People Who Left Their Country",
-      "artists": "Iza Tarasewicz, Beaux Mendes, Yoshinori Niwa",
-      "venue": "Secession",
-      "time": "19:00",
-      "time_guessed": false,
-      "url": "https://secession.at/"
-    },
-    {
-      "date": "2026-12-03",
-      "day_label": "THU · 03 DEC",
-      "title": "Falsche Wahrheiten",
+      "date": "2026-12-10",
+      "day_label": "THU · 10 DEC",
+      "title": "Marcia Hafif & K.R.H. Sonderborg",
       "artists": "Group Exhibition",
-      "venue": "Westlicht",
-      "time": "19:00",
+      "venue": "Galerie Hubert Winter",
+      "time": "18:00",
       "time_guessed": false,
-      "url": "https://www.westlicht.com/"
+      "url": "http://galeriewinter.at/"
     },
     {
-      "date": "2026-12-04",
-      "day_label": "FRI · 04 DEC",
-      "title": "Exuviae",
-      "artists": "Verena Paravel",
-      "venue": "Mumok",
+      "date": "2026-12-10",
+      "day_label": "THU · 10 DEC",
+      "title": "Focus On / Magnets in the Sun / Lannwit",
+      "artists": "Jules Carlito Beurrier-Loncan, Alicia Viebrock",
+      "venue": "Galerie Kandlhofer",
+      "time": "18:00",
+      "time_guessed": false,
+      "url": "https://www.kandlhofer.com/de/exhibitions/forthcoming/"
+    },
+    {
+      "date": "2026-12-10",
+      "day_label": "THU · 10 DEC",
+      "title": "Material, turn",
+      "artists": "Group Exhibition",
+      "venue": "Sophie Tappeiner",
+      "time": "18:00",
+      "time_guessed": false,
+      "url": "https://www.sophietappeiner.com/exhibition/material-turn/"
+    },
+    {
+      "date": "2026-12-10",
+      "day_label": "THU · 10 DEC",
+      "title": "It's What's Inside",
+      "artists": "Lydia Ricci",
+      "venue": "VIN VIN",
+      "time": "18:00",
+      "time_guessed": false,
+      "url": "https://vinvin.eu/exhibitions/lydia-ricci-its-whats-inside"
+    },
+    {
+      "date": "2026-12-10",
+      "day_label": "THU · 10 DEC",
+      "title": "Last tour Felix Lenz",
+      "artists": "Felix Lenz",
+      "venue": "discotec",
+      "time": "18:30",
+      "time_guessed": false,
+      "url": "https://discotec.art/"
+    },
+    {
+      "date": "2026-12-10",
+      "day_label": "THU · 10 DEC",
+      "title": "Spitzenwaren",
+      "artists": "Herbert Stattler",
+      "venue": "Bildraum 01",
       "time": "19:00",
       "time_guessed": false,
-      "url": "https://www.mumok.at/"
+      "url": "https://bildrecht.at/bildraum/bildraum-01/herbert-stattler-spitzenwaren/"
+    },
+    {
+      "date": "2026-12-10",
+      "day_label": "THU · 10 DEC",
+      "title": "anonym schreibt und ich lese",
+      "artists": "Meltem Rukiye",
+      "venue": "WAF Galerie",
+      "time": "19:00",
+      "time_guessed": false,
+      "url": "https://wafgalerie.com/"
+    },
+    {
+      "date": "2026-12-11",
+      "day_label": "FRI · 11 DEC",
+      "title": "Teach Yourself to Walk",
+      "artists": "Hyeji Nam",
+      "venue": "Kunstraum Niederösterreich",
+      "time": "18:00",
+      "time_guessed": false,
+      "url": "https://www.kunstraum.net/de"
+    },
+    {
+      "date": "2026-12-11",
+      "day_label": "FRI · 11 DEC",
+      "title": "Hier Arjan",
+      "artists": "",
+      "venue": "Shore",
+      "time": "19:00",
+      "time_guessed": false,
+      "url": "https://shore-gallery.eu/"
     }
-  ]
+  ],
+  "draft_version": 1
 }
