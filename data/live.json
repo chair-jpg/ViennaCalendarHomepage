@@ -5,7 +5,7 @@
   "sunday": "2026-12-13",
   "date_range": "07.12. – 13.12.2026",
   "countdown_target_iso": "2026-12-13T18:00:00+01:00",
-  "generated_at": "2026-12-10T19:43:28+01:00",
+  "generated_at": "2026-12-10T19:56:50+01:00",
   "events": [
     {
       "date": "2026-12-09",
@@ -30,7 +30,7 @@
     {
       "date": "2026-12-10",
       "day_label": "THU · 10 DEC",
-      "title": "Tenki Hiramatsu - Short Hope",
+      "title": "Short Hope",
       "artists": "Tenki Hiramatsu",
       "venue": "Commune",
       "time": "18:00",
@@ -50,7 +50,7 @@
     {
       "date": "2026-12-10",
       "day_label": "THU · 10 DEC",
-      "title": "Lannwit",
+      "title": "Magnets in the sun / Lannwit",
       "artists": "Alicia Viebrock, Jules Carlito Beurrier-Loncan",
       "venue": "Galerie Kandlhofer",
       "time": "18:00",
@@ -111,12 +111,12 @@
       "date": "2026-12-11",
       "day_label": "FRI · 11 DEC",
       "title": "critpic",
-      "artists": "NANNA KAISER",
+      "artists": "Nanna Kaiser",
       "venue": "FOX",
       "time": "20:00",
       "time_guessed": false,
-      "url": "https://fox-vienna.com/phplist/?p=unsubscribe&uid=41bfa33e7618d54cb8ff3653de41bfee"
+      "url": "https://fox-vienna.com/portfolio-item/nanna-kaiser/"
     }
   ],
-  "draft_version": 11
+  "draft_version": 13
 }
