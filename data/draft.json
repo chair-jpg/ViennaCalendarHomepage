@@ -1,62 +1,11 @@
 {
   "iso_year": 2026,
-  "iso_week": 51,
-  "monday": "2026-12-14",
-  "sunday": "2026-12-20",
-  "date_range": "14.12. – 20.12.2026",
-  "countdown_target_iso": "2026-12-20T18:00:00+01:00",
-  "generated_at": "2026-12-13T20:18:00+01:00",
-  "events": [
-    {
-      "date": "2026-12-15",
-      "day_label": "TUE · 15 DEC",
-      "title": "BLENDEN",
-      "artists": "Tassilo Lantermann",
-      "venue": "STRABAG ART",
-      "time": "18:30",
-      "time_guessed": false,
-      "url": "https://strabag.art/exhibitions/blenden-tassilo-lantermann"
-    },
-    {
-      "date": "2026-12-15",
-      "day_label": "TUE · 15 DEC",
-      "title": "Before Dark. Die Wiener Wohnkultur der Zwischenkriegszeit",
-      "artists": "",
-      "venue": "MAK",
-      "time": "19:00",
-      "time_guessed": false,
-      "url": "https://www.mak.at/veranstaltung/eroeffnung_before_dark_die_wiener_wohnkultur_der_zwischenkriegszeit_2026-12-15_1900"
-    },
-    {
-      "date": "2026-12-16",
-      "day_label": "WED · 16 DEC",
-      "title": "SSSpeedshow Season 3, Episode 00",
-      "artists": "",
-      "venue": "AIL – Angewandte Interdisciplinary Lab",
-      "time": "18:00",
-      "time_guessed": true,
-      "url": "https://www.esel.at/de/event/ssspeedshow-season-3-episode-00--035BmZbVSKeguDWcyU9q5f"
-    },
-    {
-      "date": "2026-12-16",
-      "day_label": "WED · 16 DEC",
-      "title": "Msgr. Otto Mauer Preis 2026",
-      "artists": "Birke Gorm",
-      "venue": "JesuitenFoyer",
-      "time": "18:00",
-      "time_guessed": false,
-      "url": "https://www.esel.at/de/event/msgr-otto-mauer-preis-2026-birke-gorm--034roWcahuTw5fY8Cg6u88"
-    },
-    {
-      "date": "2026-12-16",
-      "day_label": "WED · 16 DEC",
-      "title": "Unruheposition im Warteraum",
-      "artists": "Raphael Haider",
-      "venue": "MQ Art Box",
-      "time": "18:00",
-      "time_guessed": false,
-      "url": "https://www.mqw.at/de/programm/ausstellungen/mq-art-box/unruheposition-im-warteraum/"
-    }
-  ],
-  "draft_version": 19
+  "iso_week": 52,
+  "monday": "2026-12-21",
+  "sunday": "2026-12-27",
+  "date_range": "21.12. – 27.12.2026",
+  "countdown_target_iso": "2026-12-27T18:00:00+01:00",
+  "generated_at": "2026-12-13T20:27:19+01:00",
+  "events": [],
+  "draft_version": 20
 }
