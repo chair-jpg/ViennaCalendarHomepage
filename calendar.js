@@ -222,7 +222,7 @@
 
         const venue = (ev.venue || "").trim();
         const timeBase = (ev.time || "").trim();
-        const timeDisplay = timeBase + (ev.time_guessed && mode === "draft" ? "?" : "");
+        const timeDisplay = timeBase + (ev.time_guessed ? "?" : "");
         if (venue || timeDisplay) {
           const metaEl = document.createElement("div");
           metaEl.className = "event-meta";
