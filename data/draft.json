@@ -5,7 +5,7 @@
   "sunday": "2026-12-20",
   "date_range": "14.12. – 20.12.2026",
   "countdown_target_iso": "2026-12-20T18:00:00+01:00",
-  "generated_at": "2026-12-13T20:18:00+01:00",
+  "generated_at": "2026-12-13T20:29:08+01:00",
   "events": [
     {
       "date": "2026-12-15",
@@ -20,8 +20,8 @@
     {
       "date": "2026-12-15",
       "day_label": "TUE · 15 DEC",
-      "title": "Before Dark. Die Wiener Wohnkultur der Zwischenkriegszeit",
-      "artists": "",
+      "title": "BEFORE DARK. Die Wiener Wohnkultur der Zwischenkriegszeit",
+      "artists": "Anna Viebrock",
       "venue": "MAK",
       "time": "19:00",
       "time_guessed": false,
@@ -40,7 +40,7 @@
     {
       "date": "2026-12-16",
       "day_label": "WED · 16 DEC",
-      "title": "Msgr. Otto Mauer Preis 2026",
+      "title": "Msgr. Otto Mauer Preis 2026: woman cut composure",
       "artists": "Birke Gorm",
       "venue": "JesuitenFoyer",
       "time": "18:00",
@@ -58,5 +58,5 @@
       "url": "https://www.mqw.at/de/programm/ausstellungen/mq-art-box/unruheposition-im-warteraum/"
     }
   ],
-  "draft_version": 19
+  "draft_version": 21
 }
