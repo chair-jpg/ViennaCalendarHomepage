@@ -5,7 +5,7 @@
   "sunday": "2026-12-20",
   "date_range": "14.12. – 20.12.2026",
   "countdown_target_iso": "2026-12-20T18:00:00+01:00",
-  "generated_at": "2026-12-13T20:18:00+01:00",
+  "generated_at": "2026-12-15T14:32:12+01:00",
   "events": [
     {
       "date": "2026-12-15",
@@ -34,7 +34,7 @@
       "artists": "",
       "venue": "AIL – Angewandte Interdisciplinary Lab",
       "time": "18:00",
-      "time_guessed": true,
+      "time_guessed": false,
       "url": "https://www.esel.at/de/event/ssspeedshow-season-3-episode-00--035BmZbVSKeguDWcyU9q5f"
     },
     {
