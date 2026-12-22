@@ -229,7 +229,7 @@ a.event-title:focus-visible {
 
 /* Generous quiet break + minimal Telegram network link at the bottom */
 .calendar-footer {
-  margin-top: clamp(280px, 42vh, 460px);
+  margin-top: clamp(373px, 56vh, 613px);
   padding-bottom: 24px;
   text-align: center;
 }
@@ -324,7 +324,7 @@ a.event-title:focus-visible {
   }
 
   .calendar-footer {
-    margin-top: 220px;
+    margin-top: 293px;
   }
 
   .network-name {
