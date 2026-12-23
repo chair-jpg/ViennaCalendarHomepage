@@ -5,7 +5,7 @@
   "sunday": "2026-12-27",
   "date_range": "21.12. – 27.12.2026",
   "countdown_target_iso": "2026-12-27T17:00:00+01:00",
-  "generated_at": "2026-12-23T23:59:29+01:00",
+  "generated_at": "2026-12-24T00:01:56+01:00",
   "events": [
     {
       "date": "2026-12-22",
@@ -18,5 +18,5 @@
       "url": "https://www.esel.at/de/event/threshold--035GKW9ACoKIbeDjSJVP8d"
     }
   ],
-  "draft_version": 22
+  "draft_version": 23
 }
