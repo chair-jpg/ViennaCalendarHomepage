@@ -9,7 +9,106 @@
   const countdownEl = document.getElementById("countdown");
   const draftBadgeEl = document.getElementById("draft-badge");
 
+  const UPDATE_POLL_MS = 15000;
+  // Scheduled updater windows in Europe/Vienna time (startMinute inclusive, endMinute exclusive)
+  const UPDATE_WINDOWS = [
+    { weekday: "Sun", startMinute: 17 * 60, endMinute: 17 * 60 + 15 },
+    { weekday: "Tue", startMinute: 14 * 60 + 30, endMinute: 14 * 60 + 45 },
+    { weekday: "Thu", startMinute: 14 * 60 + 30, endMinute: 14 * 60 + 45 },
+  ];
+
   let countdownTimerId = null;
+  let updatePollInFlight = false;
+  let currentVersionKey = null;
+  const completedWindowKeys = new Set();
+
+  function getVersionKey(data) {
+    if (!data) {
+      return "";
+    }
+    return `${data.generated_at || ""}|${data.countdown_target_iso || ""}`;
+  }
+
+  function getActiveUpdateWindowKey() {
+    try {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Europe/Vienna",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).formatToParts(new Date());
+      const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+      const hour = Number(map.hour) === 24 ? 0 : Number(map.hour);
+      const minute = Number(map.minute);
+      const totalMinutes = hour * 60 + minute;
+      for (const win of UPDATE_WINDOWS) {
+        if (
+          map.weekday === win.weekday &&
+          totalMinutes >= win.startMinute &&
+          totalMinutes < win.endMinute
+        ) {
+          return `${map.year}-${map.month}-${map.day}-${win.weekday}-${win.startMinute}`;
+        }
+      }
+      return null;
+    } catch (_e) {
+      return null;
+    }
+  }
+
+  async function checkForUpdates(activeWindowKey = null) {
+    if (mode !== "live" || updatePollInFlight || !currentVersionKey) {
+      return;
+    }
+    updatePollInFlight = true;
+    try {
+      const separator = dataSrc.includes("?") ? "&" : "?";
+      const response = await fetch(`${dataSrc}${separator}t=${Date.now()}`, {
+        cache: "no-store",
+      });
+      if (!response.ok) {
+        return;
+      }
+      const nextData = await response.json();
+      const nextVersionKey = getVersionKey(nextData);
+      if (nextVersionKey && nextVersionKey !== currentVersionKey) {
+        if (activeWindowKey) {
+          completedWindowKeys.add(activeWindowKey);
+        }
+        renderCalendar(nextData);
+      }
+    } catch (_err) {
+      // Keep the current calendar visible and retry on the next check.
+    } finally {
+      updatePollInFlight = false;
+    }
+  }
+
+  function startUpdateWatcher() {
+    if (mode !== "live") {
+      return;
+    }
+    setInterval(() => {
+      if (document.hidden) {
+        return;
+      }
+      const activeWindowKey = getActiveUpdateWindowKey();
+      if (!activeWindowKey || completedWindowKeys.has(activeWindowKey)) {
+        return;
+      }
+      checkForUpdates(activeWindowKey);
+    }, UPDATE_POLL_MS);
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        checkForUpdates(getActiveUpdateWindowKey());
+      }
+    });
+  }
 
   function pad2(n) {
     return String(n).padStart(2, "0");
@@ -95,6 +194,7 @@
   }
 
   function renderCalendar(data) {
+    currentVersionKey = getVersionKey(data);
     const isoWeek = data.iso_week != null ? pad2(data.iso_week) : "";
     const titleText = isoWeek ? `CALENDAR · WEEK ${isoWeek}` : "CALENDAR";
     const rangeText = data.date_range || "";
@@ -270,4 +370,5 @@
   }
 
   load();
+  startUpdateWatcher();
 })();
