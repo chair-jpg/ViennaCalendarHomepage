@@ -201,7 +201,7 @@
 
     document.title = mode === "draft"
       ? `${titleText} — Draft Preview`
-      : `${titleText} · Vienna Art Calendar`;
+      : "pastebin.plus";
 
     headerEl.innerHTML = "";
     const titleDiv = document.createElement("div");
