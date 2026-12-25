@@ -20,7 +20,17 @@
   let countdownTimerId = null;
   let updatePollInFlight = false;
   let currentVersionKey = null;
+  let userInteracted = false;
   const completedWindowKeys = new Set();
+
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+  const markInteracted = () => {
+    userInteracted = true;
+  };
+  window.addEventListener("touchstart", markInteracted, { once: true, passive: true });
+  window.addEventListener("wheel", markInteracted, { once: true, passive: true });
 
   function getVersionKey(data) {
     if (!data) {
@@ -363,6 +373,9 @@
       }
       const data = await response.json();
       renderCalendar(data);
+      if (!userInteracted && window.scrollY > 0) {
+        window.scrollTo(0, 0);
+      }
     } catch (err) {
       headerEl.innerHTML = '<div class="calendar-title">CALENDAR</div>';
       daysEl.innerHTML = `<p class="empty-state">Could not load calendar data (${err.message}).</p>`;
