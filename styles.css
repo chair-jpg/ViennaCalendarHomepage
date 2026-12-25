@@ -34,7 +34,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  overflow-x: clip;
+  min-height: 100dvh;
   background: var(--bg);
   color: var(--ink);
   font-family: "Lora", Georgia, "Times New Roman", serif;
@@ -59,8 +59,8 @@ body {
 /* Crisp white vertical countdown in top-right corner (reads bottom-to-top) */
 .countdown {
   position: fixed;
-  top: clamp(14px, 2.4vw, 24px);
-  right: clamp(8px, 2.2vw, 24px);
+  top: calc(clamp(14px, 2.4vw, 24px) + env(safe-area-inset-top, 0px));
+  right: calc(clamp(8px, 2.2vw, 24px) + env(safe-area-inset-right, 0px));
   z-index: 10;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
@@ -80,7 +80,7 @@ body {
   width: 100%;
   max-width: 540px;
   margin: 0 auto;
-  padding: clamp(24px, 4.5vw, 48px) clamp(28px, 6vw, 52px) clamp(44px, 7vw, 80px);
+  padding: calc(clamp(24px, 4.5vw, 48px) + env(safe-area-inset-top, 0px)) clamp(28px, 6vw, 52px) calc(clamp(44px, 7vw, 80px) + env(safe-area-inset-bottom, 0px));
   text-align: center;
 }
 
@@ -259,19 +259,19 @@ a.event-title:focus-visible {
 /* Compact mobile poster sizing so the full week fits with minimal scrolling */
 @media (max-width: 560px) {
   .countdown {
-    top: 12px;
-    right: 7px;
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    right: calc(7px + env(safe-area-inset-right, 0px));
     font-size: 1.02rem;
   }
 
   .draft-badge {
-    top: 10px;
-    left: 10px;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    left: calc(10px + env(safe-area-inset-left, 0px));
     font-size: 9.5px;
   }
 
   .page {
-    padding: 20px 28px 36px;
+    padding: calc(20px + env(safe-area-inset-top, 0px)) 28px calc(36px + env(safe-area-inset-bottom, 0px));
   }
 
   .calendar-header {
