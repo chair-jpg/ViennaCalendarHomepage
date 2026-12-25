@@ -331,16 +331,6 @@ a.event-title:focus-visible {
   }
 }
 
-@media (display-mode: standalone) {
-  .page {
-    padding-top: max(76px, calc(32px + env(safe-area-inset-top, 0px)));
-  }
-
-  .countdown {
-    top: max(76px, calc(32px + env(safe-area-inset-top, 0px)));
-  }
-}
-
 @media print {
   :root {
     color-scheme: light;
