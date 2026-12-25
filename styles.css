@@ -337,7 +337,7 @@ a.event-title:focus-visible {
   }
 
   .countdown {
-    top: max(64px, calc(20px + env(safe-area-inset-top, 0px)));
+    top: max(76px, calc(32px + env(safe-area-inset-top, 0px)));
   }
 }
 
