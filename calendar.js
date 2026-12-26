@@ -10,16 +10,25 @@
   const draftBadgeEl = document.getElementById("draft-badge");
 
   const UPDATE_POLL_MS = 15000;
-  // Scheduled updater windows in Europe/Vienna time (startMinute inclusive, endMinute exclusive)
+  const UPDATE_WINDOW_MINUTES = 30;
+  // Scheduled mid-week updater windows in Europe/Vienna time (startMinute inclusive, endMinute exclusive)
+  // Sunday's publish window is driven dynamically by countdown_target_iso (with Sun 17:00 fallback if missing).
   const UPDATE_WINDOWS = [
-    { weekday: "Sun", startMinute: 17 * 60, endMinute: 17 * 60 + 15 },
-    { weekday: "Tue", startMinute: 14 * 60 + 30, endMinute: 14 * 60 + 45 },
-    { weekday: "Thu", startMinute: 14 * 60 + 30, endMinute: 14 * 60 + 45 },
+    { weekday: "Tue", startMinute: 14 * 60 + 30, endMinute: 14 * 60 + 30 + UPDATE_WINDOW_MINUTES },
+    { weekday: "Thu", startMinute: 14 * 60 + 30, endMinute: 14 * 60 + 30 + UPDATE_WINDOW_MINUTES },
   ];
+  const SUNDAY_FALLBACK_WINDOW = {
+    weekday: "Sun",
+    startMinute: 17 * 60,
+    endMinute: 17 * 60 + UPDATE_WINDOW_MINUTES,
+  };
 
   let countdownTimerId = null;
   let updatePollInFlight = false;
   let currentVersionKey = null;
+  let currentCountdownTargetMs = null;
+  let lastRenderedData = null;
+  let renderedTodayIso = null;
   const completedWindowKeys = new Set();
 
   function getVersionKey(data) {
@@ -30,6 +39,13 @@
   }
 
   function getActiveUpdateWindowKey() {
+    if (
+      currentCountdownTargetMs !== null &&
+      Date.now() >= currentCountdownTargetMs &&
+      Date.now() < currentCountdownTargetMs + UPDATE_WINDOW_MINUTES * 60 * 1000
+    ) {
+      return `countdown-${currentCountdownTargetMs}`;
+    }
     try {
       const parts = new Intl.DateTimeFormat("en-US", {
         timeZone: "Europe/Vienna",
@@ -45,7 +61,10 @@
       const hour = Number(map.hour) === 24 ? 0 : Number(map.hour);
       const minute = Number(map.minute);
       const totalMinutes = hour * 60 + minute;
-      for (const win of UPDATE_WINDOWS) {
+      const windows = currentCountdownTargetMs === null
+        ? [...UPDATE_WINDOWS, SUNDAY_FALLBACK_WINDOW]
+        : UPDATE_WINDOWS;
+      for (const win of windows) {
         if (
           map.weekday === win.weekday &&
           totalMinutes >= win.startMinute &&
@@ -88,7 +107,32 @@
     }
   }
 
+  function refreshTodayMarkerIfDateChanged() {
+    if (!lastRenderedData || !renderedTodayIso) {
+      return;
+    }
+    if (getViennaTodayIso() !== renderedTodayIso) {
+      renderCalendar(lastRenderedData);
+    }
+  }
+
   function startUpdateWatcher() {
+    setInterval(() => {
+      if (document.hidden) {
+        return;
+      }
+      refreshTodayMarkerIfDateChanged();
+    }, 60000);
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        refreshTodayMarkerIfDateChanged();
+        if (mode === "live") {
+          checkForUpdates(getActiveUpdateWindowKey());
+        }
+      }
+    });
+
     if (mode !== "live") {
       return;
     }
@@ -102,12 +146,6 @@
       }
       checkForUpdates(activeWindowKey);
     }, UPDATE_POLL_MS);
-
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) {
-        checkForUpdates(getActiveUpdateWindowKey());
-      }
-    });
   }
 
   function pad2(n) {
@@ -141,9 +179,11 @@
 
     const targetMs = Date.parse(targetIso);
     if (Number.isNaN(targetMs)) {
+      currentCountdownTargetMs = null;
       countdownEl.textContent = "00:00:00";
       return;
     }
+    currentCountdownTargetMs = targetMs;
 
     function update() {
       const diffSec = Math.max(0, Math.floor((targetMs - Date.now()) / 1000));
@@ -194,6 +234,7 @@
   }
 
   function renderCalendar(data) {
+    lastRenderedData = data;
     currentVersionKey = getVersionKey(data);
     const isoWeek = data.iso_week != null ? pad2(data.iso_week) : "";
     const titleText = isoWeek ? `CALENDAR · WEEK ${isoWeek}` : "CALENDAR";
@@ -262,6 +303,7 @@
     }
 
     const todayIso = getViennaTodayIso();
+    renderedTodayIso = todayIso;
     let colorIndex = 0;
 
     for (const group of groups.values()) {

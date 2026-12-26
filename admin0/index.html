@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex, nofollow">
+  <title>pastebin.plus — admin</title>
+  <link rel="stylesheet" href="./admin.css?v=1">
+</head>
+<body>
+  <main class="admin-shell">
+    <!-- Login Screen -->
+    <section id="login-view" class="login-card">
+      <div class="admin-brand">CALENDAR · ADMIN</div>
+      <form id="login-form" class="login-form">
+        <label class="field-label" for="password-input">Password</label>
+        <input
+          id="password-input"
+          class="text-input"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Enter admin password"
+          required
+        >
+        <label class="checkbox-row">
+          <input id="remember-checkbox" type="checkbox" checked>
+          <span>Remember in this browser</span>
+        </label>
+        <button class="btn btn-primary" type="submit" id="login-btn">Unlock</button>
+        <p class="status-text" id="login-status" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Editor Screen -->
+    <section id="editor-view" class="editor-view" hidden>
+      <header class="top-bar">
+        <div class="top-left">
+          <span class="admin-brand">CALENDAR · ADMIN</span>
+          <span class="week-label" id="week-label"></span>
+        </div>
+        <div class="top-actions">
+          <button class="btn btn-ghost btn-sm" id="logout-btn" type="button">Lock</button>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <div class="seg-control" role="tablist" aria-label="Calendar file">
+          <button class="seg-btn active" id="tab-live" type="button" data-file="live">Live</button>
+          <button class="seg-btn" id="tab-draft" type="button" data-file="draft">Draft</button>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn btn-ghost btn-sm" id="reload-btn" type="button">Reload</button>
+          <button class="btn btn-ghost btn-sm" id="publish-btn" type="button" hidden>Publish Draft → Live</button>
+          <button class="btn btn-ghost btn-sm" id="add-btn" type="button">+ Add</button>
+          <button class="btn btn-primary btn-sm" id="save-btn" type="button" disabled>Save</button>
+        </div>
+      </div>
+
+      <p class="status-bar" id="editor-status" role="status"></p>
+
+      <div id="events-container" class="events-container"></div>
+    </section>
+  </main>
+
+  <!-- Edit / Add Modal -->
+  <dialog id="event-dialog" class="event-dialog">
+    <form id="event-form" class="event-form" method="dialog">
+      <div class="dialog-header">
+        <h2 id="dialog-title">Edit Event</h2>
+        <button class="btn btn-ghost btn-sm" id="dialog-close" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <label class="field-label" for="ev-date">Date</label>
+      <input id="ev-date" class="text-input" type="date" required>
+
+      <label class="field-label" for="ev-title">Title</label>
+      <input id="ev-title" class="text-input" type="text" required placeholder="Exhibition title">
+
+      <label class="field-label" for="ev-artists">Artists (optional)</label>
+      <input id="ev-artists" class="text-input" type="text" placeholder="Artist Name or Group Exhibition">
+
+      <label class="field-label" for="ev-venue">Venue</label>
+      <input id="ev-venue" class="text-input" type="text" required placeholder="Gallery or Institution">
+
+      <div class="row-2">
+        <div>
+          <label class="field-label" for="ev-time">Time</label>
+          <input id="ev-time" class="text-input" type="text" value="18:00" placeholder="18:00">
+        </div>
+        <label class="checkbox-row time-guess-row">
+          <input id="ev-guessed" type="checkbox">
+          <span>Guessed (?)</span>
+        </label>
+      </div>
+
+      <label class="field-label" for="ev-url">URL</label>
+      <input id="ev-url" class="text-input" type="url" placeholder="https://...">
+
+      <div class="dialog-actions">
+        <button class="btn btn-danger" id="dialog-delete" type="button">Delete</button>
+        <div class="dialog-actions-right">
+          <button class="btn btn-ghost" id="dialog-cancel" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Apply</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./admin.js?v=1" defer></script>
+</body>
+</html>
