@@ -41,6 +41,17 @@
     if (kind === "ok") el.classList.add("status-ok");
   }
 
+  function formatEditedStamp(isoStr) {
+    if (!isoStr) return "manually edited";
+    const d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return "manually edited";
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const hh = String(d.getHours()).padStart(2, "0");
+    const min = String(d.getMinutes()).padStart(2, "0");
+    return `manually edited ${dd}.${mm}. ${hh}:${min}`;
+  }
+
   function formatDayLabel(dateIso) {
     const parts = (dateIso || "").split("-").map(Number);
     if (parts.length !== 3 || parts.some(Number.isNaN)) return dateIso || "";
@@ -119,11 +130,11 @@
       const day = document.createElement("div");
       day.className = "event-card-day";
       day.textContent = ev.day_label || formatDayLabel(ev.date);
-      if (ev.locked) {
-        const lockTag = document.createElement("span");
-        lockTag.className = "lock-tag";
-        lockTag.textContent = "locked";
-        day.appendChild(lockTag);
+      if (ev.locked || ev.edited_at) {
+        const editTag = document.createElement("span");
+        editTag.className = "lock-tag";
+        editTag.textContent = formatEditedStamp(ev.edited_at);
+        day.appendChild(editTag);
       }
       card.appendChild(day);
 
@@ -195,6 +206,7 @@
       time_guessed: evGuessed.checked,
       url: evUrl.value.trim(),
       locked: true,
+      edited_at: new Date().toISOString(),
     };
 
     if (!Array.isArray(currentData.events)) {
@@ -214,6 +226,7 @@
 
   dialogDelete.addEventListener("click", () => {
     if (!currentData || editingIndex < 0) return;
+    if (!confirm("Delete this event?")) return;
     const [removed] = currentData.events.splice(editingIndex, 1);
     if (removed) {
       if (!Array.isArray(currentData.manual_deleted)) {
@@ -251,7 +264,7 @@
     } catch (err) {
       saveBtn.disabled = false;
       if (err.status === 409) {
-        setStatus(editorStatus, "Conflict: live.json changed on GitHub. Lock and re-open.", "error");
+        setStatus(editorStatus, "Conflict: live.json changed on GitHub. Logout and re-open.", "error");
       } else {
         setStatus(editorStatus, err.message, "error");
       }

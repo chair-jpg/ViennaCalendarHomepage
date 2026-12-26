@@ -19,8 +19,16 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+
+body {
   min-height: 100dvh;
   background: var(--bg);
   color: var(--ink);
@@ -69,7 +77,10 @@ body {
 }
 
 .text-input {
+  display: block;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   min-height: 44px;
   padding: 10px 12px;
   background: var(--surface);
@@ -78,6 +89,8 @@ body {
   border-radius: 8px;
   font-size: 16px;
   outline: none;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .text-input:focus {
@@ -254,12 +267,15 @@ body {
 }
 
 .event-dialog {
-  width: min(94vw, 460px);
+  width: min(calc(100vw - 24px), 460px);
+  max-width: calc(100vw - 24px);
+  margin: auto;
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
   color: var(--ink);
+  overflow-x: hidden;
 }
 
 .event-dialog::backdrop {
@@ -271,6 +287,12 @@ body {
   flex-direction: column;
   gap: 8px;
   padding: 18px;
+  width: 100%;
+  min-width: 0;
+}
+
+.row-2 > div {
+  min-width: 0;
 }
 
 .dialog-header {
