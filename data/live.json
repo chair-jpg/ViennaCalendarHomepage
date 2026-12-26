@@ -5,7 +5,7 @@
   "sunday": "2026-12-27",
   "date_range": "21.12. – 27.12.2026",
   "countdown_target_iso": "2026-12-27T17:00:00+01:00",
-  "generated_at": "2026-12-26T20:17:04+01:00",
+  "generated_at": "2026-12-26T20:20:10+01:00",
   "events": [
     {
       "date": "2026-12-22",
@@ -16,17 +16,6 @@
       "time": "17:00",
       "time_guessed": false,
       "url": "https://www.esel.at/de/event/threshold--035GKW9ACoKIbeDjSJVP8d"
-    },
-    {
-      "date": "2026-12-26",
-      "day_label": "SAT · 26 DEC",
-      "title": "123test",
-      "artists": "Jo mdo",
-      "venue": "Kunsthalle",
-      "time": "18:00",
-      "time_guessed": false,
-      "url": "https://www.wikipedia.org/",
-      "locked": true
     },
     {
       "date": "2026-12-27",
@@ -41,5 +30,12 @@
       "edited_at": "2026-12-26T19:17:00.847Z"
     }
   ],
-  "draft_version": 23
+  "draft_version": 23,
+  "manual_deleted": [
+    {
+      "date": "2026-12-26",
+      "venue": "Kunsthalle",
+      "title": "123test"
+    }
+  ]
 }
