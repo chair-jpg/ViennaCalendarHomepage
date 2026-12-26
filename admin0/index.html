@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex, nofollow">
   <title>pastebin.plus — admin</title>
-  <link rel="stylesheet" href="./admin.css?v=1">
+  <link rel="stylesheet" href="./admin.css?v=2">
 </head>
 <body>
   <main class="admin-shell">
@@ -14,19 +14,14 @@
     <section id="login-view" class="login-card">
       <div class="admin-brand">CALENDAR · ADMIN</div>
       <form id="login-form" class="login-form">
-        <label class="field-label" for="password-input">Password</label>
         <input
           id="password-input"
           class="text-input"
           type="password"
           autocomplete="current-password"
-          placeholder="Enter admin password"
+          placeholder="Password"
           required
         >
-        <label class="checkbox-row">
-          <input id="remember-checkbox" type="checkbox" checked>
-          <span>Remember in this browser</span>
-        </label>
         <button class="btn btn-primary" type="submit" id="login-btn">Unlock</button>
         <p class="status-text" id="login-status" role="status"></p>
       </form>
@@ -36,26 +31,15 @@
     <section id="editor-view" class="editor-view" hidden>
       <header class="top-bar">
         <div class="top-left">
-          <span class="admin-brand">CALENDAR · ADMIN</span>
+          <span class="admin-brand">CALENDAR · LIVE</span>
           <span class="week-label" id="week-label"></span>
         </div>
         <div class="top-actions">
+          <button class="btn btn-ghost btn-sm" id="add-btn" type="button">+ Add</button>
+          <button class="btn btn-primary btn-sm" id="save-btn" type="button" disabled>Save</button>
           <button class="btn btn-ghost btn-sm" id="logout-btn" type="button">Lock</button>
         </div>
       </header>
-
-      <div class="toolbar">
-        <div class="seg-control" role="tablist" aria-label="Calendar file">
-          <button class="seg-btn active" id="tab-live" type="button" data-file="live">Live</button>
-          <button class="seg-btn" id="tab-draft" type="button" data-file="draft">Draft</button>
-        </div>
-        <div class="toolbar-right">
-          <button class="btn btn-ghost btn-sm" id="reload-btn" type="button">Reload</button>
-          <button class="btn btn-ghost btn-sm" id="publish-btn" type="button" hidden>Publish Draft → Live</button>
-          <button class="btn btn-ghost btn-sm" id="add-btn" type="button">+ Add</button>
-          <button class="btn btn-primary btn-sm" id="save-btn" type="button" disabled>Save</button>
-        </div>
-      </div>
 
       <p class="status-bar" id="editor-status" role="status"></p>
 
@@ -107,6 +91,6 @@
     </form>
   </dialog>
 
-  <script src="./admin.js?v=1" defer></script>
+  <script src="./admin.js?v=2" defer></script>
 </body>
 </html>
