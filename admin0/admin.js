@@ -1,6 +1,6 @@
 (() => {
   // Replace with your deployed Cloudflare Worker URL from `wrangler deploy`
-  const WORKER_URL = "https://pastebin-admin.YOUR-SUBDOMAIN.workers.dev";
+  const WORKER_URL = "https://pastebin-admin.pastebin-admin.workers.dev";
   const STORAGE_KEY = "pastebin_admin_pw";
 
   const loginView = document.getElementById("login-view");
