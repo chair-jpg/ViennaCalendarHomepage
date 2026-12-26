@@ -9,31 +9,18 @@
   const loginStatus = document.getElementById("login-status");
   const weekLabelEl = document.getElementById("week-label");
   const editorStatus = document.getElementById("editor-status");
+  const addDrawer = document.getElementById("add-drawer");
   const eventsContainer = document.getElementById("events-container");
 
   const addBtn = document.getElementById("add-btn");
   const saveBtn = document.getElementById("save-btn");
   const logoutBtn = document.getElementById("logout-btn");
 
-  const eventDialog = document.getElementById("event-dialog");
-  const eventForm = document.getElementById("event-form");
-  const dialogTitle = document.getElementById("dialog-title");
-  const dialogClose = document.getElementById("dialog-close");
-  const dialogCancel = document.getElementById("dialog-cancel");
-  const dialogDelete = document.getElementById("dialog-delete");
-  const evDate = document.getElementById("ev-date");
-  const evTitle = document.getElementById("ev-title");
-  const evArtists = document.getElementById("ev-artists");
-  const evVenue = document.getElementById("ev-venue");
-  const evTime = document.getElementById("ev-time");
-  const evGuessed = document.getElementById("ev-guessed");
-  const evUrl = document.getElementById("ev-url");
-
   let password = "";
   let currentSha = "";
   let currentData = null;
   let dirty = false;
-  let editingIndex = -1;
+  let expandedIndex = null; // null = none, -1 = adding new, >=0 = editing row
 
   function setStatus(el, msg, kind = "") {
     el.textContent = msg;
@@ -97,7 +84,166 @@
     return body;
   }
 
+  function buildInlineForm(idx) {
+    const isNew = idx < 0;
+    const ev = isNew
+      ? {
+          date: (currentData && currentData.monday) || new Date().toISOString().slice(0, 10),
+          title: "",
+          artists: "",
+          venue: "",
+          time: "18:00",
+          time_guessed: false,
+          url: "",
+        }
+      : currentData.events[idx];
+
+    const form = document.createElement("form");
+    form.className = "inline-form";
+
+    const addField = (labelText, type, value, opts = {}) => {
+      const label = document.createElement("label");
+      label.className = "field-label";
+      label.textContent = labelText;
+      const input = document.createElement("input");
+      input.className = "text-input";
+      input.type = type;
+      input.value = value || "";
+      if (opts.required) input.required = true;
+      if (opts.placeholder) input.placeholder = opts.placeholder;
+      form.appendChild(label);
+      form.appendChild(input);
+      return input;
+    };
+
+    const dateInput = addField("Date", "date", ev.date, { required: true });
+    const titleInput = addField("Title", "text", ev.title, { required: true, placeholder: "Exhibition title" });
+    const artistsInput = addField("Artists (optional)", "text", ev.artists, { placeholder: "Artist Name or Group Exhibition" });
+    const venueInput = addField("Venue", "text", ev.venue, { required: true, placeholder: "Gallery or Institution" });
+
+    const row2 = document.createElement("div");
+    row2.className = "row-2";
+    const timeWrap = document.createElement("div");
+    const timeLabel = document.createElement("label");
+    timeLabel.className = "field-label";
+    timeLabel.textContent = "Time";
+    const timeInput = document.createElement("input");
+    timeInput.className = "text-input";
+    timeInput.type = "text";
+    timeInput.value = ev.time || "18:00";
+    timeInput.placeholder = "18:00";
+    timeWrap.appendChild(timeLabel);
+    timeWrap.appendChild(timeInput);
+
+    const guessLabel = document.createElement("label");
+    guessLabel.className = "checkbox-row time-guess-row";
+    const guessInput = document.createElement("input");
+    guessInput.type = "checkbox";
+    guessInput.checked = Boolean(ev.time_guessed);
+    const guessSpan = document.createElement("span");
+    guessSpan.textContent = "Guessed (?)";
+    guessLabel.appendChild(guessInput);
+    guessLabel.appendChild(guessSpan);
+
+    row2.appendChild(timeWrap);
+    row2.appendChild(guessLabel);
+    form.appendChild(row2);
+
+    const urlInput = addField("URL", "url", ev.url, { placeholder: "https://..." });
+
+    const actions = document.createElement("div");
+    actions.className = "inline-actions";
+
+    if (!isNew) {
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn btn-danger btn-sm";
+      delBtn.textContent = "Delete";
+      delBtn.addEventListener("click", () => {
+        if (!confirm("Delete this event?")) return;
+        const [removed] = currentData.events.splice(idx, 1);
+        if (removed) {
+          if (!Array.isArray(currentData.manual_deleted)) {
+            currentData.manual_deleted = [];
+          }
+          currentData.manual_deleted.push({
+            date: removed.date || "",
+            venue: removed.venue || "",
+            title: removed.title || "",
+          });
+        }
+        expandedIndex = null;
+        markDirty(true);
+        renderEvents();
+        setStatus(editorStatus, "Deleted (unsaved) — tap Save.");
+      });
+      actions.appendChild(delBtn);
+    } else {
+      actions.appendChild(document.createElement("span"));
+    }
+
+    const right = document.createElement("div");
+    right.className = "inline-actions-right";
+
+    const cancelBtn = document.createElement("button");
+    cancelBtn.type = "button";
+    cancelBtn.className = "btn btn-ghost btn-sm";
+    cancelBtn.textContent = "Cancel";
+    cancelBtn.addEventListener("click", () => {
+      expandedIndex = null;
+      renderEvents();
+    });
+
+    const applyBtn = document.createElement("button");
+    applyBtn.type = "submit";
+    applyBtn.className = "btn btn-primary btn-sm";
+    applyBtn.textContent = isNew ? "Add" : "Apply";
+
+    right.appendChild(cancelBtn);
+    right.appendChild(applyBtn);
+    actions.appendChild(right);
+    form.appendChild(actions);
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const dateVal = dateInput.value.trim();
+      const updated = {
+        date: dateVal,
+        day_label: formatDayLabel(dateVal),
+        title: titleInput.value.trim(),
+        artists: artistsInput.value.trim(),
+        venue: venueInput.value.trim(),
+        time: timeInput.value.trim() || "18:00",
+        time_guessed: guessInput.checked,
+        url: urlInput.value.trim(),
+        locked: true,
+        edited_at: new Date().toISOString(),
+      };
+      if (!Array.isArray(currentData.events)) {
+        currentData.events = [];
+      }
+      if (isNew) {
+        currentData.events.push(updated);
+      } else {
+        currentData.events[idx] = updated;
+      }
+      sortEvents(currentData.events);
+      expandedIndex = null;
+      markDirty(true);
+      renderEvents();
+      setStatus(editorStatus, "Unsaved changes — tap Save.");
+    });
+
+    return form;
+  }
+
   function renderEvents() {
+    addDrawer.innerHTML = "";
+    addDrawer.hidden = expandedIndex !== -1;
+    if (expandedIndex === -1 && currentData) {
+      addDrawer.appendChild(buildInlineForm(-1));
+    }
+
     eventsContainer.innerHTML = "";
     if (!currentData) return;
 
@@ -118,13 +264,20 @@
     events.forEach((ev, idx) => {
       const card = document.createElement("article");
       card.className = "event-card";
-      card.tabIndex = 0;
-      card.setAttribute("role", "button");
-      card.addEventListener("click", () => openDialog(idx));
-      card.addEventListener("keydown", (e) => {
+
+      const header = document.createElement("div");
+      header.className = "event-card-header";
+      header.tabIndex = 0;
+      header.setAttribute("role", "button");
+      const toggle = () => {
+        expandedIndex = expandedIndex === idx ? null : idx;
+        renderEvents();
+      };
+      header.addEventListener("click", toggle);
+      header.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          openDialog(idx);
+          toggle();
         }
       });
 
@@ -133,120 +286,44 @@
       day.textContent = ev.day_label || formatDayLabel(ev.date);
       if (ev.locked || ev.edited_at) {
         const editTag = document.createElement("span");
-        editTag.className = "lock-tag";
+        editTag.className = "edited-tag";
         editTag.textContent = formatEditedStamp(ev.edited_at);
         day.appendChild(editTag);
       }
-      card.appendChild(day);
+      header.appendChild(day);
 
       const title = document.createElement("div");
       title.className = "event-card-title";
       title.textContent = ev.title || "Untitled";
-      card.appendChild(title);
+      header.appendChild(title);
 
       if (ev.artists) {
         const artists = document.createElement("div");
         artists.className = "event-card-artists";
         artists.textContent = ev.artists;
-        card.appendChild(artists);
+        header.appendChild(artists);
       }
 
       const meta = document.createElement("div");
       meta.className = "event-card-meta";
       const timeDisplay = (ev.time || "") + (ev.time_guessed ? "?" : "");
       meta.textContent = [ev.venue, timeDisplay].filter(Boolean).join(" · ");
-      card.appendChild(meta);
+      header.appendChild(meta);
 
       const urlLine = document.createElement("div");
       urlLine.className = "event-card-url";
       urlLine.textContent = ev.url || "No URL";
-      card.appendChild(urlLine);
+      header.appendChild(urlLine);
+
+      card.appendChild(header);
+
+      if (expandedIndex === idx) {
+        card.appendChild(buildInlineForm(idx));
+      }
 
       eventsContainer.appendChild(card);
     });
   }
-
-  function openDialog(idx) {
-    editingIndex = idx;
-    const isNew = idx < 0;
-    dialogTitle.textContent = isNew ? "Add Event" : "Edit Event";
-    dialogDelete.hidden = isNew;
-
-    if (isNew) {
-      evDate.value = (currentData && currentData.monday) || new Date().toISOString().slice(0, 10);
-      evTitle.value = "";
-      evArtists.value = "";
-      evVenue.value = "";
-      evTime.value = "18:00";
-      evGuessed.checked = false;
-      evUrl.value = "";
-    } else {
-      const ev = currentData.events[idx];
-      evDate.value = ev.date || "";
-      evTitle.value = ev.title || "";
-      evArtists.value = ev.artists || "";
-      evVenue.value = ev.venue || "";
-      evTime.value = ev.time || "18:00";
-      evGuessed.checked = Boolean(ev.time_guessed);
-      evUrl.value = ev.url || "";
-    }
-    eventDialog.showModal();
-  }
-
-  eventForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!currentData) return;
-    const dateVal = evDate.value.trim();
-    const updated = {
-      date: dateVal,
-      day_label: formatDayLabel(dateVal),
-      title: evTitle.value.trim(),
-      artists: evArtists.value.trim(),
-      venue: evVenue.value.trim(),
-      time: evTime.value.trim() || "18:00",
-      time_guessed: evGuessed.checked,
-      url: evUrl.value.trim(),
-      locked: true,
-      edited_at: new Date().toISOString(),
-    };
-
-    if (!Array.isArray(currentData.events)) {
-      currentData.events = [];
-    }
-    if (editingIndex < 0) {
-      currentData.events.push(updated);
-    } else {
-      currentData.events[editingIndex] = updated;
-    }
-    sortEvents(currentData.events);
-    markDirty(true);
-    renderEvents();
-    eventDialog.close();
-    setStatus(editorStatus, "Unsaved changes — tap Save.");
-  });
-
-  dialogDelete.addEventListener("click", () => {
-    if (!currentData || editingIndex < 0) return;
-    if (!confirm("Delete this event?")) return;
-    const [removed] = currentData.events.splice(editingIndex, 1);
-    if (removed) {
-      if (!Array.isArray(currentData.manual_deleted)) {
-        currentData.manual_deleted = [];
-      }
-      currentData.manual_deleted.push({
-        date: removed.date || "",
-        venue: removed.venue || "",
-        title: removed.title || "",
-      });
-    }
-    markDirty(true);
-    renderEvents();
-    eventDialog.close();
-    setStatus(editorStatus, "Deleted (unsaved) — tap Save.");
-  });
-
-  dialogClose.addEventListener("click", () => eventDialog.close());
-  dialogCancel.addEventListener("click", () => eventDialog.close());
 
   saveBtn.addEventListener("click", async () => {
     if (!currentData || !dirty) return;
@@ -272,13 +349,17 @@
     }
   });
 
-  addBtn.addEventListener("click", () => openDialog(-1));
+  addBtn.addEventListener("click", () => {
+    expandedIndex = expandedIndex === -1 ? null : -1;
+    renderEvents();
+  });
 
   function lockOut(msg = "") {
     password = "";
     sessionStorage.removeItem(SESSION_KEY);
     currentData = null;
     currentSha = "";
+    expandedIndex = null;
     editorView.hidden = true;
     loginView.hidden = false;
     passwordInput.value = "";
@@ -295,6 +376,7 @@
       sessionStorage.setItem(SESSION_KEY, pw);
       currentData = res.data;
       currentSha = res.sha;
+      expandedIndex = null;
       markDirty(false);
       loginView.hidden = true;
       editorView.hidden = false;

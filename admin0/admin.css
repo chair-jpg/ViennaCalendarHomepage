@@ -3,10 +3,10 @@
   --bg: #fafafa;
   --surface: #ffffff;
   --surface-2: #f3f3f1;
-  --border: #e2e2de;
+  --border: #e0e0dc;
   --ink: #141413;
   --ink-soft: #555550;
-  --muted: #8a8a82;
+  --muted: #888880;
   --accent: #141413;
   --accent-ink: #ffffff;
   --ok: #15803d;
@@ -32,9 +32,9 @@ body {
   min-height: 100dvh;
   background: var(--bg);
   color: var(--ink);
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 15px;
-  line-height: 1.4;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -42,13 +42,13 @@ body {
   width: 100%;
   max-width: 620px;
   margin: 0 auto;
-  padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(40px + env(safe-area-inset-bottom, 0px));
+  padding: calc(18px + env(safe-area-inset-top, 0px)) 14px calc(44px + env(safe-area-inset-bottom, 0px));
 }
 
 .admin-brand {
-  font-family: Georgia, "Times New Roman", serif;
   font-size: 13px;
-  letter-spacing: 0.08em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink);
 }
@@ -56,10 +56,10 @@ body {
 .login-card {
   max-width: 340px;
   margin: 18vh auto 0;
-  padding: 24px;
+  padding: 22px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .login-form {
@@ -71,7 +71,8 @@ body {
 
 .field-label {
   display: block;
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: 700;
   color: var(--ink-soft);
   margin-top: 4px;
 }
@@ -81,12 +82,13 @@ body {
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  min-height: 44px;
-  padding: 10px 12px;
+  min-height: 42px;
+  padding: 9px 11px;
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 6px;
+  font-family: inherit;
   font-size: 16px;
   outline: none;
   -webkit-appearance: none;
@@ -101,7 +103,7 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--ink-soft);
   cursor: pointer;
   user-select: none;
@@ -117,16 +119,21 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 42px;
-  padding: 0 16px;
-  border-radius: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--ink);
-  font-size: 14px;
-  font-weight: 500;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
   cursor: pointer;
   touch-action: manipulation;
+}
+
+.btn:active:not(:disabled) {
+  background: var(--surface-2);
 }
 
 .btn:disabled {
@@ -137,14 +144,14 @@ body {
 .btn-sm {
   min-height: 36px;
   padding: 0 12px;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .btn-ghost {
@@ -175,19 +182,19 @@ body {
 
 .top-actions {
   display: flex;
-  gap: 8px;
+  gap: 6px;
 }
 
 .week-label {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--muted);
 }
 
 .status-text,
 .status-bar {
   min-height: 18px;
-  margin: 10px 0 0;
-  font-size: 13px;
+  margin: 10px 0;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 
@@ -203,108 +210,91 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 12px;
 }
 
 .event-card {
-  padding: 14px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.event-card-header {
+  padding: 13px 14px;
   cursor: pointer;
 }
 
-.event-card:active {
+.event-card-header:active {
   background: var(--surface-2);
 }
 
 .event-card-day {
   font-size: 11px;
-  letter-spacing: 0.05em;
   color: var(--muted);
   text-transform: uppercase;
 }
 
 .event-card-title {
-  margin-top: 2px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 16px;
-  font-weight: 600;
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 700;
   color: var(--ink);
   word-break: break-word;
 }
 
 .event-card-artists {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--ink-soft);
   margin-top: 2px;
 }
 
 .event-card-meta {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--ink-soft);
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 .event-card-url {
   font-size: 11px;
   color: var(--muted);
-  margin-top: 4px;
+  margin-top: 3px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.lock-tag {
+.edited-tag {
   display: inline-block;
   margin-left: 6px;
   padding: 1px 6px;
   font-size: 10px;
+  text-transform: none;
   border-radius: 4px;
   background: var(--surface-2);
   color: var(--ink-soft);
-  vertical-align: middle;
 }
 
-.event-dialog {
-  width: min(calc(100vw - 24px), 460px);
-  max-width: calc(100vw - 24px);
-  margin: auto;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+.inline-drawer {
+  margin-bottom: 10px;
   background: var(--surface);
-  color: var(--ink);
-  overflow-x: hidden;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
 }
 
-.event-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.35);
-}
-
-.event-form {
+.inline-form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 18px;
+  gap: 6px;
+  padding: 14px;
+  background: var(--surface-2);
+  border-top: 1px solid var(--border);
   width: 100%;
   min-width: 0;
 }
 
-.row-2 > div {
-  min-width: 0;
-}
-
-.dialog-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 4px;
-}
-
-.dialog-header h2 {
-  margin: 0;
-  font-size: 17px;
+.inline-drawer .inline-form {
+  border-top: none;
 }
 
 .row-2 {
@@ -314,19 +304,23 @@ body {
   align-items: end;
 }
 
-.time-guess-row {
-  min-height: 44px;
+.row-2 > div {
+  min-width: 0;
 }
 
-.dialog-actions {
+.time-guess-row {
+  min-height: 42px;
+}
+
+.inline-actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: 14px;
+  gap: 8px;
+  margin-top: 10px;
 }
 
-.dialog-actions-right {
+.inline-actions-right {
   display: flex;
   gap: 8px;
 }
