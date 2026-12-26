@@ -1,5 +1,6 @@
 (() => {
   const WORKER_URL = "https://pastebin-admin.pastebin-admin.workers.dev";
+  const SESSION_KEY = "pastebin_admin_pw";
 
   const loginView = document.getElementById("login-view");
   const editorView = document.getElementById("editor-view");
@@ -275,6 +276,7 @@
 
   function lockOut(msg = "") {
     password = "";
+    sessionStorage.removeItem(SESSION_KEY);
     currentData = null;
     currentSha = "";
     editorView.hidden = true;
@@ -285,12 +287,12 @@
 
   logoutBtn.addEventListener("click", () => lockOut(""));
 
-  loginForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    password = passwordInput.value;
+  async function tryUnlock(pw) {
+    password = pw;
     setStatus(loginStatus, "Checking…");
     try {
       const res = await apiFetch("/data?file=live");
+      sessionStorage.setItem(SESSION_KEY, pw);
       currentData = res.data;
       currentSha = res.sha;
       markDirty(false);
@@ -300,7 +302,18 @@
       setStatus(editorStatus, `${(currentData.events || []).length} events.`);
     } catch (err) {
       password = "";
+      sessionStorage.removeItem(SESSION_KEY);
       setStatus(loginStatus, err.status === 401 ? "Wrong password." : err.message, "error");
     }
+  }
+
+  loginForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    tryUnlock(passwordInput.value);
   });
+
+  const savedSessionPw = sessionStorage.getItem(SESSION_KEY);
+  if (savedSessionPw) {
+    tryUnlock(savedSessionPw);
+  }
 })();
