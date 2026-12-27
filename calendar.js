@@ -29,7 +29,96 @@
   let currentCountdownTargetMs = null;
   let lastRenderedData = null;
   let renderedTodayIso = null;
+  let emptyWaveRafId = null;
   const completedWindowKeys = new Set();
+
+  function stopEmptyWave() {
+    if (emptyWaveRafId) {
+      cancelAnimationFrame(emptyWaveRafId);
+      emptyWaveRafId = null;
+    }
+  }
+
+  function renderEmptyWave(container, message) {
+    stopEmptyWave();
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent = message;
+      container.appendChild(empty);
+      return;
+    }
+
+    const track = document.createElement("div");
+    track.className = "empty-wave";
+    track.setAttribute("role", "status");
+    track.setAttribute("aria-label", message);
+    container.appendChild(track);
+
+    const charNodes = [];
+    let textWidth = 0;
+
+    function measureChars() {
+      const measurer = document.createElement("span");
+      measurer.className = "empty-wave-char";
+      measurer.style.visibility = "hidden";
+      measurer.setAttribute("aria-hidden", "true");
+      track.appendChild(measurer);
+      let cursor = 0;
+      for (const item of charNodes) {
+        measurer.textContent = item.ch;
+        const w = measurer.getBoundingClientRect().width || 6;
+        item.offset = cursor;
+        cursor += w;
+      }
+      measurer.remove();
+      textWidth = cursor;
+    }
+
+    for (let i = 0; i < message.length; i++) {
+      const ch = message[i];
+      const span = document.createElement("span");
+      span.className = "empty-wave-char";
+      span.setAttribute("aria-hidden", "true");
+      span.textContent = ch;
+      track.appendChild(span);
+      charNodes.push({ el: span, ch, offset: 0, i });
+    }
+
+    measureChars();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (track.isConnected) {
+          measureChars();
+        }
+      });
+    }
+
+    const start = performance.now();
+    const SPEED_PX_PER_SEC = 22.4;
+
+    function tick(now) {
+      if (!track.isConnected) {
+        emptyWaveRafId = null;
+        return;
+      }
+      const t = (now - start) / 1000;
+      const trackW = track.clientWidth || 540;
+      const loopW = trackW + textWidth + 60;
+      const baseX = ((t * SPEED_PX_PER_SEC) % loopW) - textWidth - 30;
+
+      for (const item of charNodes) {
+        const x = baseX + item.offset;
+        const phase = item.i * 0.24 - t * 1.16;
+        const y = Math.sin(phase) * 18;
+        const rot = Math.cos(phase) * 9;
+        item.el.style.transform = `translate3d(${x.toFixed(2)}px, calc(-50% + ${y.toFixed(2)}px), 0) rotate(${rot.toFixed(2)}deg)`;
+      }
+      emptyWaveRafId = requestAnimationFrame(tick);
+    }
+
+    emptyWaveRafId = requestAnimationFrame(tick);
+  }
 
   function getVersionKey(data) {
     if (!data) {
@@ -276,15 +365,14 @@
     startCountdown(data.countdown_target_iso);
 
     const events = Array.isArray(data.events) ? data.events : [];
+    stopEmptyWave();
     daysEl.innerHTML = "";
 
     if (events.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "empty-state";
-      empty.textContent = mode === "draft"
+      const message = mode === "draft"
         ? "No draft openings available yet."
         : "No openings scheduled for this week.";
-      daysEl.appendChild(empty);
+      renderEmptyWave(daysEl, message);
       return;
     }
 
