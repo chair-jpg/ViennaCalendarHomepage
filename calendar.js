@@ -103,9 +103,9 @@
         return;
       }
       const t = (now - start) / 1000;
-      const trackW = track.clientWidth || 540;
-      const loopW = trackW + textWidth + 60;
-      const baseX = ((t * SPEED_PX_PER_SEC) % loopW) - textWidth - 30;
+      const trackW = track.clientWidth || window.innerWidth || 540;
+      const loopW = trackW + textWidth;
+      const baseX = ((t * SPEED_PX_PER_SEC) % loopW) - textWidth;
 
       for (const item of charNodes) {
         const x = baseX + item.offset;

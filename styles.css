@@ -230,32 +230,12 @@ a.event-title:focus-visible {
 
 .empty-wave {
   position: relative;
-  width: 100%;
+  width: 100vw;
   height: 96px;
-  margin: clamp(130px, 24vh, 220px) auto 0;
+  margin-top: clamp(130px, 24vh, 220px);
+  margin-left: calc(50% - 50vw);
   overflow: hidden;
   user-select: none;
-}
-
-.empty-wave::before,
-.empty-wave::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 44px;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.empty-wave::before {
-  left: 0;
-  background: linear-gradient(to right, var(--bg), transparent);
-}
-
-.empty-wave::after {
-  right: 0;
-  background: linear-gradient(to left, var(--bg), transparent);
 }
 
 .empty-wave-char {
@@ -265,7 +245,8 @@ a.event-title:focus-visible {
   white-space: pre;
   font-style: italic;
   font-size: clamp(0.92rem, 0.85vw + 0.74rem, 1.12rem);
-  color: var(--muted);
+  color: var(--ink-soft);
+  text-shadow: none;
   will-change: transform;
   transform-origin: center center;
 }
