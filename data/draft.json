@@ -1,42 +1,32 @@
 {
-  "iso_year": 2026,
-  "iso_week": 51,
-  "monday": "2026-12-14",
-  "sunday": "2026-12-20",
-  "date_range": "14.12. – 20.12.2026",
-  "countdown_target_iso": "2026-12-20T17:00:00+01:00",
-  "generated_at": "2026-12-26T18:09:50+01:00",
+  "iso_year": 2027,
+  "iso_week": 2,
+  "monday": "2027-01-11",
+  "sunday": "2027-01-17",
+  "date_range": "11.01. – 17.01.2027",
+  "countdown_target_iso": "2027-01-17T17:00:00+01:00",
+  "generated_at": "2026-12-30T13:30:16+01:00",
   "events": [
     {
-      "date": "2026-12-16",
-      "day_label": "WED · 16 DEC",
-      "title": "SSSpeedshow Season 3, Episode 00",
-      "artists": "",
-      "venue": "AIL – Angewandte Interdisciplinary Lab",
+      "date": "2027-01-14",
+      "day_label": "THU · 14 JAN",
+      "title": "Works on Paper / Armored Drawings",
+      "artists": "Marcia Hafif, Davide Allieri",
+      "venue": "Galerie Hubert Winter",
       "time": "18:00",
       "time_guessed": false,
-      "url": "https://www.esel.at/de/event/ssspeedshow-season-3-episode-00--035BmZbVSKeguDWcyU9q5f"
+      "url": "https://www.galeriewinter.at/ausstellungen/marcia-hafif-davide-allieri/"
     },
     {
-      "date": "2026-12-16",
-      "day_label": "WED · 16 DEC",
-      "title": "Msgr. Otto Mauer Preis 2026",
-      "artists": "Birke Gorm",
-      "venue": "JesuitenFoyer",
-      "time": "18:00",
+      "date": "2027-01-14",
+      "day_label": "THU · 14 JAN",
+      "title": "all over",
+      "artists": "Jörg Reissner",
+      "venue": "Bildraum 07",
+      "time": "18:30",
       "time_guessed": false,
-      "url": "https://www.esel.at/de/event/msgr-otto-mauer-preis-2026-birke-gorm--034roWcahuTw5fY8Cg6u88"
-    },
-    {
-      "date": "2026-12-16",
-      "day_label": "WED · 16 DEC",
-      "title": "Unruheposition im Warteraum",
-      "artists": "Raphael Haider",
-      "venue": "MQ Art Box",
-      "time": "18:00",
-      "time_guessed": false,
-      "url": "https://www.mqw.at/de/programm/ausstellungen/mq-art-box/unruheposition-im-warteraum/"
+      "url": "https://bildrecht.at/bildraum/bildraum-07/joerg-reissner-all-over/"
     }
   ],
-  "draft_version": 25
+  "draft_version": 26
 }
