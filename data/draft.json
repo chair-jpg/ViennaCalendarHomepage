@@ -1,52 +1,22 @@
 {
   "iso_year": 2027,
-  "iso_week": 3,
-  "monday": "2027-01-18",
-  "sunday": "2027-01-24",
-  "date_range": "18.01. – 24.01.2027",
-  "countdown_target_iso": "2027-01-24T17:00:00+01:00",
-  "generated_at": "2026-12-30T14:00:23+01:00",
+  "iso_week": 4,
+  "monday": "2027-01-25",
+  "sunday": "2027-01-31",
+  "date_range": "25.01. – 31.01.2027",
+  "countdown_target_iso": "2027-01-31T17:00:00+01:00",
+  "generated_at": "2026-12-30T14:09:42+01:00",
   "events": [
     {
-      "date": "2027-01-21",
-      "day_label": "THU · 21 JAN",
-      "title": "Kate Wallace",
-      "artists": "Kate Wallace",
-      "venue": "Commune",
+      "date": "2027-01-27",
+      "day_label": "WED · 27 JAN",
+      "title": "innen - aussen",
+      "artists": "Ingrid Wiener",
+      "venue": "Charim Galerie",
       "time": "18:00",
       "time_guessed": false,
-      "url": "https://www.commune-gallery.com/exhibitions/"
-    },
-    {
-      "date": "2027-01-21",
-      "day_label": "THU · 21 JAN",
-      "title": "Ursi Fürtler, Jenni Tischer, Haleh Redjaian / Magdalena Stückler",
-      "artists": "Ursi Fürtler, Jenni Tischer, Haleh Redjaian, Magdalena Stückler",
-      "venue": "Galerie Krobath",
-      "time": "18:00",
-      "time_guessed": true,
-      "url": "https://www.galeriekrobath.at"
-    },
-    {
-      "date": "2027-01-21",
-      "day_label": "THU · 21 JAN",
-      "title": "Katalin Ladik",
-      "artists": "Katalin Ladik",
-      "venue": "Galerie Martin Janda",
-      "time": "18:00",
-      "time_guessed": true,
-      "url": "https://www.martinjanda.at/"
-    },
-    {
-      "date": "2027-01-21",
-      "day_label": "THU · 21 JAN",
-      "title": "Soft Definitions / Eden",
-      "artists": "Ulrike Lienbacher, Jannis Varelas",
-      "venue": "Galerie Krinzinger",
-      "time": "19:00",
-      "time_guessed": false,
-      "url": "https://www.galerie-krinzinger.at"
+      "url": "https://www.charimgalerie.at/exhibition/ingridwiener_innenaussen"
     }
   ],
-  "draft_version": 28
+  "draft_version": 29
 }
